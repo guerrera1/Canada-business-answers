@@ -36,7 +36,10 @@
     .layout.nav-collapsed { --sidebar-width: 77px; }
     .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .mobile-menu { display: none; }
-    .sidebar { position: sticky; top: 0; align-self: flex-start; height: var(--sidebar-height, 100vh); overflow-y: auto; overflow-x: hidden; flex: 0 0 var(--sidebar-width); transition: flex-basis 250ms ease; background: #f7f8f9; border-right: 1px solid #d9dbde; padding: var(--gcds-spacing-200); display: flex; flex-direction: column; font-size: 16px; }
+    .sidebar { align-self: stretch; overflow-x: clip; flex: 0 0 var(--sidebar-width); transition: flex-basis 250ms ease; background: #f7f8f9; border-right: 1px solid #d9dbde; padding: 0 var(--gcds-spacing-200); display: flex; flex-direction: column; font-size: 16px; }
+    .sidebar-top { position: sticky; top: 0; padding-top: var(--gcds-spacing-200); max-height: calc(100vh - 110px); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
+    .sidebar:has(.profile[hidden]) .sidebar-top { max-height: 100vh; }
+    .sidebar > .profile { position: sticky; bottom: 0; background: #f7f8f9; padding-bottom: var(--gcds-spacing-200); }
     .toggle { align-self: flex-start; border: 0; background: none; padding: var(--gcds-spacing-125); text-align: left; }
     .toggle img { width: 20px; height: 20px; vertical-align: middle; }
     .nav { display: flex; flex-direction: column; margin-top: var(--gcds-spacing-250); gap: var(--gcds-spacing-25); }
@@ -172,9 +175,11 @@
   <noscript><p class="notice">JavaScript is required to use this prototype.</p></noscript>
   <div class="layout">
     <aside class="sidebar" aria-label="Main navigation">
-      <button class="toggle" aria-label="Collapse navigation" aria-expanded="true" aria-controls="nav side-content profile" id="toggle-nav"><img alt=""></button>
-      <nav class="nav" id="nav" aria-label="Main"></nav>
-      <div id="side-content"></div>
+      <div class="sidebar-top">
+        <button class="toggle" aria-label="Collapse navigation" aria-expanded="true" aria-controls="nav side-content profile" id="toggle-nav"><img alt=""></button>
+        <nav class="nav" id="nav" aria-label="Main"></nav>
+        <div id="side-content"></div>
+      </div>
       <button type="button" class="profile" id="profile" aria-label="Profile settings for John Dutton, Dutton Ranch Inc." aria-haspopup="dialog" aria-controls="profile-settings" hidden><span class="avatar" aria-hidden="true">JD</span><span class="profile-details"><strong>John Dutton</strong><br><span class="muted small">Dutton Ranch Inc.</span></span></button>
     </aside>
     <div class="content">
@@ -611,14 +616,6 @@
     document.querySelector('#cancel-settings').addEventListener('click', () => settingsDialog.close());
     document.querySelector('#toggle-nav').addEventListener('click', () => { state.navOpen = !state.navOpen; renderNav(); });
     render();
-    const updateSidebarHeight = () => {
-      const top = Math.max(0, document.querySelector('.layout').getBoundingClientRect().top);
-      document.documentElement.style.setProperty('--sidebar-height', `${window.innerHeight - top}px`);
-    };
-    window.addEventListener('scroll', updateSidebarHeight, { passive: true });
-    window.addEventListener('resize', updateSidebarHeight);
-    new ResizeObserver(updateSidebarHeight).observe(document.querySelector('header'));
-    updateSidebarHeight();
     let gcdsReady = false;
     const checkGcds = () => { document.querySelector('#gcds-error').hidden = gcdsReady && !!document.querySelector('#gcds-styles').sheet; };
     const gcdsTimeout = setTimeout(checkGcds, 10000);
