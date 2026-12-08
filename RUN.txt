@@ -1,0 +1,35 @@
+Canada Business Answers prototype
+
+To preview the prototype without chat, unzip this folder, open PowerShell in
+the folder, and run:
+
+  powershell -ExecutionPolicy Bypass -File .\server.ps1
+
+Then open http://localhost:8765/ in your browser. The preview runs only on your
+computer; each colleague needs to run it on their own computer.
+
+To use the OpenAI chat, set your OpenAI API key in that PowerShell window
+before starting the server:
+
+  $key = Read-Host "OpenAI API key" -AsSecureString
+  $env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new("", $key).Password
+  Remove-Variable key
+  powershell -ExecutionPolicy Bypass -File .\server.ps1
+
+Open http://localhost:8765/ in your browser. The file:// preview cannot reach
+the assistant or reliably load the GC Design System modules. Keep the server
+window open; press Ctrl+C to stop it.
+
+The page loads GC Design System components, design tokens, and fonts from the
+official CDN (components version 1.7.1). An internet connection and access to
+cdn.design-system.canada.ca are required. If the CDN is blocked or unavailable,
+the components and page styling may not work.
+
+The key remains in the server process, not the page. Messages and the recent
+conversation are sent to OpenAI and may incur API charges. Avoid entering
+sensitive personal or business information. This is a local prototype, not an
+authenticated or production-ready service. The assistant cannot access or
+modify government accounts.
+
+The default model is gpt-4.1-mini. To choose another model available to your
+OpenAI account, set $env:OPENAI_MODEL before starting the server.

@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canada Business Answers</title>
+  <link id="gcds-styles" rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
+  <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  <style>
+    :root { color: var(--gcds-text-primary); font-family: "Noto Sans", Arial, sans-serif; font-size: 16px; scroll-padding-bottom: var(--composer-height, 0px); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--gcds-bg-white); font-size: 20px; }
+    header { flex: none; }
+    button, input, select { font: inherit; }
+    button, a { cursor: pointer; }
+    a, .link { color: var(--gcds-link-default); text-decoration: underline; text-decoration-thickness: var(--gcds-link-decoration-thickness); text-underline-offset: var(--gcds-link-underline-offset); transition: color .15s, background-color .15s; }
+    .link { border: 0; background: none; padding: 0; text-align: left; }
+    a:visited { color: var(--gcds-link-visited); }
+    a:focus-visible, .link:focus-visible, .tab:focus-visible, .toggle:focus-visible { background: var(--gcds-link-focus-background); color: var(--gcds-link-focus-text); border-radius: var(--gcds-link-focus-border-radius); box-shadow: var(--gcds-link-focus-box-shadow); outline: var(--gcds-link-focus-outline-width) solid var(--gcds-link-focus-background); outline-offset: var(--gcds-link-focus-outline-offset); text-decoration: none; }
+    input:focus-visible, select:focus-visible { border-color: var(--gcds-input-focus-border); outline: var(--gcds-input-outline-width) solid var(--gcds-input-focus-border); outline-offset: var(--gcds-input-border-width); box-shadow: var(--gcds-input-focus-box-shadow); }
+    .brand { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gcds-spacing-300); border-bottom: 1px solid #ddd; font-size: 16px; }
+    .brand gcds-signature { max-width: 65%; }
+    .topbar { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: var(--gcds-spacing-100); padding: 0 var(--gcds-spacing-300); border-bottom: 1px solid #ddd; font-size: 16px; font-weight: bold; }
+    .topbar #auth { flex: none; }
+    .chip:disabled, .pill:disabled { opacity: var(--gcds-button-shared-disabled-opacity); cursor: not-allowed; }
+    .chip:focus-visible, .pill:focus-visible { background: var(--gcds-button-shared-focus-background); color: var(--gcds-button-shared-focus-text); border-color: var(--gcds-button-shared-focus-background); outline: var(--gcds-button-shared-focus-outline-width) solid var(--gcds-button-shared-focus-background); outline-offset: var(--gcds-button-border-width); box-shadow: var(--gcds-button-shared-focus-box-shadow); }
+    .chip:active, .pill:active { background: var(--gcds-button-shared-active-background); border-color: var(--gcds-button-shared-active-background); color: var(--gcds-button-shared-active-text); }
+    @media (hover: hover) {
+      .chip:hover:not(:disabled):not(:focus-visible):not(:active), .pill:hover:not(:disabled):not(:focus-visible):not(:active) { background: var(--gcds-button-secondary-hover-background); }
+      a:hover:not(:focus-visible), .link:hover:not(:focus-visible), .tab:hover:not(:focus-visible) { color: var(--gcds-link-hover); text-decoration-thickness: var(--gcds-link-hover-decoration-thickness); }
+      .toggle:hover:not(:focus-visible), .profile:hover:not(:focus-visible) { background: var(--gcds-color-blue-100); }
+      .pill.active:hover:not(:focus-visible):not(:active) { background: var(--gcds-button-primary-hover-background); color: white; }
+    }
+    .small { font-size: 16px; }
+    .layout { --sidebar-width: 320px; display: flex; flex: 1; min-height: 0; }
+    .layout.nav-collapsed { --sidebar-width: 77px; }
+    .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .mobile-menu { display: none; }
+    .sidebar { position: sticky; top: 0; align-self: flex-start; height: var(--sidebar-height, 100vh); overflow-y: auto; overflow-x: hidden; flex: 0 0 var(--sidebar-width); transition: flex-basis 250ms ease; background: #f7f8f9; border-right: 1px solid #d9dbde; padding: var(--gcds-spacing-200); display: flex; flex-direction: column; font-size: 16px; }
+    .toggle { align-self: flex-start; border: 0; background: none; padding: var(--gcds-spacing-125); text-align: left; }
+    .toggle img { width: 20px; height: 20px; vertical-align: middle; }
+    .nav { display: flex; flex-direction: column; margin-top: var(--gcds-spacing-250); gap: var(--gcds-spacing-25); }
+    .nav-entry { position: relative; }
+    .nav gcds-nav-link { display: block; --gcds-nav-link-side-nav-padding: var(--gcds-spacing-100) var(--gcds-spacing-400) var(--gcds-spacing-100) var(--gcds-spacing-75); --gcds-nav-link-active-text: #000; --gcds-nav-link-active-font-weight: 700; }
+    .nav-entry.has-badge gcds-nav-link { --gcds-nav-link-side-nav-padding: var(--gcds-spacing-100) var(--gcds-spacing-500) var(--gcds-spacing-100) var(--gcds-spacing-75); }
+    .nav-item { display: flex; align-items: center; gap: var(--gcds-spacing-75); min-width: 0; max-width: 100%; }
+    .nav-label { min-width: 0; overflow-wrap: break-word; }
+    .nav-icon { flex: 0 0 20px; width: 20px; height: 20px; background-color: currentColor; -webkit-mask: var(--nav-icon) center / contain no-repeat; mask: var(--nav-icon) center / contain no-repeat; }
+    .nav-collapsed .nav { gap: var(--gcds-spacing-100); }
+    .nav-collapsed .nav gcds-nav-link { width: 44px; --gcds-nav-link-side-nav-padding: var(--gcds-spacing-100) var(--gcds-spacing-75); }
+    .visually-hidden, .nav-collapsed .nav-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .nav-collapsed .nav .badge { display: none; }
+    .badge { display: inline-flex; flex: 0 0 20px; width: 20px; height: 20px; align-items: center; justify-content: center; background: #c81d38; color: white; border-radius: 50%; font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; }
+    .nav-entry > .badge { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); pointer-events: none; }
+    .side-section { margin-top: var(--gcds-spacing-300); padding-top: var(--gcds-spacing-300); border-top: 1px solid #ddd; line-height: 1.75; }
+    .side-section gcds-text { margin: 0 0 var(--gcds-spacing-300); }
+    .conversations { margin-top: var(--gcds-spacing-300); }
+    .profile { margin-top: auto; width: 100%; border: 0; border-top: 1px solid #ddd; padding: var(--gcds-spacing-225) 0 0; display: flex; align-items: center; gap: var(--gcds-spacing-150); background: transparent; color: inherit; text-align: left; }
+    .profile:focus-visible { outline: 3px solid var(--gcds-input-focus-border); outline-offset: 2px; }
+    .avatar { width: 36px; height: 36px; flex: 0 0 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #26374a; color: white; font-size: 14px; font-weight: bold; }
+    .nav-collapsed .profile { justify-content: center; }
+    .nav-collapsed .profile-details { display: none; }
+    .settings-dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; padding: var(--gcds-spacing-300); border: 1px solid #999; border-radius: 5px; background: white; color: #333; }
+    .settings-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+    .settings-dialog .actions { margin-top: var(--gcds-spacing-300); }
+    .workspace { flex: 1; min-width: 0; min-height: 0; position: relative; padding-bottom: var(--composer-height, 0px); }
+    .center { width: min(760px, calc(100% - 48px)); margin: 225px auto 60px; }
+    .workspace.home-question { display: flex; }
+    .home-question > .center { margin: auto; padding-block: var(--gcds-spacing-200); }
+    .center > gcds-heading { --gcds-heading-h1-border-height: 0px; --gcds-heading-h1-border-margin: 0px; }
+    .home-question .tabs { margin-top: var(--gcds-spacing-300); }
+    .home-question .disclaimer { margin: var(--gcds-spacing-300) 0 0; }
+    .center.roadmap-center { margin-top: var(--gcds-spacing-300); margin-bottom: var(--gcds-spacing-200); }
+    .roadmap-center .tabs { margin-top: var(--gcds-spacing-300); }
+    .roadmap-center .disclaimer { margin-top: var(--gcds-spacing-300); }
+    .roadmap-center .roadmap-form { --gcds-input-margin: 0 0 var(--gcds-spacing-100); --gcds-select-margin: 0 0 var(--gcds-spacing-100); }
+    gcds-text, .action-line { margin: 1em 0; }
+    .subtitle { margin: 0; color: #555; }
+    .tabs { margin: var(--gcds-spacing-600) 0 var(--gcds-spacing-300); }
+    .tabs ul { display: flex; flex-wrap: wrap; gap: var(--gcds-spacing-75); width: 100%; margin: 0; padding: 0; list-style: none; border-bottom: var(--gcds-border-width-md) solid var(--gcds-color-grayscale-100); background: var(--gcds-color-grayscale-0); }
+    .tab { display: block; font-size: 16px; border: 0; border-radius: var(--gcds-button-border-radius) var(--gcds-button-border-radius) 0 0; padding: var(--gcds-spacing-150) var(--gcds-spacing-150) var(--gcds-spacing-100); margin: var(--gcds-spacing-100) 0 var(--gcds-spacing-25); background: transparent; color: var(--gcds-link-default); text-decoration: underline; }
+    .tab.selected { background: var(--gcds-color-grayscale-0); border: var(--gcds-border-width-md) solid var(--gcds-color-grayscale-100); border-bottom: 0; box-shadow: 0 var(--gcds-border-width-xl) 0 calc(var(--gcds-border-width-md) * -1) var(--gcds-color-grayscale-0); padding: var(--gcds-spacing-225) var(--gcds-spacing-150) var(--gcds-spacing-175); margin: 0; font-weight: 700; text-decoration: none; }
+    @media (hover: hover) { .tab:hover:not(:focus-visible) { background: var(--gcds-color-grayscale-50); } }
+    .tab:active { color: var(--gcds-focus-text); }
+    .composer { display: flex; align-items: flex-end; gap: var(--gcds-spacing-100); background: white; }
+    .composer-field { position: relative; flex: 1; min-width: 0; }
+    .composer-field gcds-input { display: block; --gcds-input-margin: 0; }
+    .composer-placeholder { position: absolute; left: 10px; bottom: 0; height: 52px; display: flex; align-items: center; color: #595959; pointer-events: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--gcds-spacing-150); margin: var(--gcds-spacing-200) 0; }
+    .chip { font-size: 18px; padding: var(--gcds-spacing-100) var(--gcds-spacing-175); background: white; border: 1px solid #aaa; border-radius: 5px; color: #555; text-align: left; }
+    .suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gcds-spacing-100); margin-bottom: var(--gcds-spacing-100); font-size: 16px; }
+    .suggestions .chips { flex: 1 1 auto; gap: var(--gcds-spacing-100); margin: 0; }
+    .suggestions .chip { min-height: 44px; font-size: 16px; padding: var(--gcds-spacing-75) var(--gcds-spacing-150); }
+    .center > .suggestions { margin: var(--gcds-spacing-200) 0; }
+    .disclaimer { color: #595959; font-size: 18px; margin-top: var(--gcds-spacing-650); }
+    .roadmap-form { border: 1px solid #999; border-radius: 9px; padding: var(--gcds-spacing-200) var(--gcds-spacing-250); box-shadow: 0 2px 6px #00000014; }
+    .chat { width: min(760px, calc(100% - 48px)); margin: 52px auto var(--gcds-spacing-300); }
+    .chat-workspace > .chat { margin: var(--gcds-spacing-100) auto 0; }
+    .chat-workspace > .chat > :first-child { margin-top: 0; }
+    .bubble { margin: 0 0 var(--gcds-spacing-650) auto; width: fit-content; max-width: 75%; background: #f1f1f2; padding: var(--gcds-spacing-225) var(--gcds-spacing-300); border-radius: 16px; line-height: 1.6; }
+    .chat-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+    gcds-text.chat-message { margin: 0; }
+    gcds-text.bubble { margin: 0 0 var(--gcds-spacing-650) auto; }
+    .chat-status { color: #595959; }
+    .chat-error { border-left: 4px solid #b3192e; padding: var(--gcds-spacing-150) var(--gcds-spacing-200); background: #fff1f2; }
+    .response { margin-bottom: var(--gcds-spacing-400); }
+    .feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gcds-spacing-150); font-size: 18px; color: #595959; margin: var(--gcds-spacing-300) 0 var(--gcds-spacing-600); }
+    .feedback gcds-text, .chat-error gcds-text { margin: 0; }
+    .fixed-compose { position: fixed; z-index: 2; bottom: 0; left: var(--sidebar-width); right: 0; padding: var(--gcds-spacing-100) var(--gcds-spacing-300); background: linear-gradient(transparent, white 15%); transition: left 250ms ease; }
+    .fixed-compose-inner { max-width: 760px; margin: auto; }
+    .fixed-compose .disclaimer { text-align: center; margin: var(--gcds-spacing-125) 0 0; }
+    .page { width: min(1140px, calc(100% - 48px)); margin: var(--gcds-spacing-100) auto var(--gcds-spacing-300); }
+    .page.compact { max-width: 760px; }
+    .card { border: 1px solid #ddd; border-radius: 5px; padding: var(--gcds-spacing-250) var(--gcds-spacing-300); margin: var(--gcds-spacing-200) 0; }
+    .card gcds-text, .card .action-line { margin: var(--gcds-spacing-100) 0; }
+    .program-details gcds-text { margin: 0; }
+    .program-details ul { margin: 0 0 var(--gcds-spacing-300); padding-inline-start: var(--gcds-spacing-400); }
+    .muted { color: #595959; font-size: 18px; }
+    .actions { display: flex; gap: var(--gcds-spacing-150); align-items: center; flex-wrap: wrap; }
+    .card.row { display: flex; align-items: center; justify-content: space-between; gap: var(--gcds-spacing-250); }
+    .filters { display: flex; align-items: center; justify-content: space-between; gap: var(--gcds-spacing-150); flex-wrap: wrap; margin-top: var(--gcds-spacing-750); }
+    .pill { border: 1px solid #26374a; border-radius: 40px; padding: var(--gcds-spacing-75) var(--gcds-spacing-200); background: white; color: #333; font-size: 16px; }
+    .pill.active { background: #26374a; color: white; }
+    .pill.active:focus-visible { background: var(--gcds-button-shared-focus-background); color: var(--gcds-button-shared-focus-text); }
+    .pill.active:active { background: var(--gcds-button-shared-active-background); color: var(--gcds-button-shared-active-text); }
+    .tag { display: inline-block; font-size: 16px; padding: var(--gcds-spacing-75) var(--gcds-spacing-175); border: 1px solid #607188; border-radius: 30px; }
+    .tag.match { color: white; background: #228847; border-color: #228847; border-radius: 5px; }
+    .tag.strong-match { color: #1f7a40; background: #d6f5e1; border-color: #1f7a40; border-radius: 5px; }
+    .tag.possible-match { color: #765500; background: #fef7e7; border-color: #916808; border-radius: 5px; }
+    .tag.status { color: #765500; background: #fef7e7; border: 0; border-radius: 5px; }
+    .tag.new { color: white; background: #1f497a; border-color: #1f497a; border-radius: 5px; font-size: 14px; padding: 2px var(--gcds-spacing-100); }
+    .message-item .message-meta { display: flex; align-items: center; gap: var(--gcds-spacing-100); flex-wrap: wrap; }
+    .message-item.unread { border-left: 4px solid #1f497a; }
+    .message-header { border-bottom: 1px solid #ddd; padding-bottom: var(--gcds-spacing-200); margin-bottom: var(--gcds-spacing-300); }
+    .message-body gcds-text { margin-bottom: var(--gcds-spacing-200); }
+    .success { border-left: 7px solid #1c6b3f; padding: var(--gcds-spacing-150) var(--gcds-spacing-300); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }
+    .split > section { min-width: 0; min-height: 0; }
+    .split-chat { display: flex; flex-direction: column; border-right: 1px solid #ddd; }
+    .split-chat > .chat { width: calc(100% - 48px); margin: var(--gcds-spacing-100) auto 0; }
+    .split-chat > .fixed-compose { right: calc((100% - var(--sidebar-width)) / 2); }
+    .split .page { width: calc(100% - 48px); margin: var(--gcds-spacing-100) auto var(--gcds-spacing-300); }
+    .split .filters { margin-top: var(--gcds-spacing-500); }
+    .notice { padding: var(--gcds-spacing-150) var(--gcds-spacing-200); background: #eef5fb; border-left: 4px solid #1f497a; margin: var(--gcds-spacing-200) 0; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar, .fixed-compose { transition: none; }
+    }
+    @media (max-width: 800px) {
+      body { font-size: 18px; }
+      .brand { height: 54px; }
+      .layout.nav-collapsed { --sidebar-width: 77px; } .center { margin-top: 100px; }
+      .split { grid-template-columns: 1fr; } .split-chat { border-right: 0; border-bottom: 1px solid #ddd; }
+      .split-chat > .fixed-compose { right: 0; }
+    }
+    @media (max-width: 767px) {
+      .layout, .layout.nav-collapsed { --sidebar-width: 0px; }
+      .sidebar { display: none; }
+      .mobile-menu { position: sticky; top: 0; z-index: 3; display: block; flex: none; padding: 0 var(--gcds-spacing-200) var(--gcds-spacing-100); background: white; --gcds-nav-group-mobile-height: 100dvh; --gcds-nav-group-mobile-border-radius: 0; }
+      .mobile-menu .profile { margin-top: var(--gcds-spacing-200); }
+      .mobile-menu .side-section { margin-top: var(--gcds-spacing-200); }
+      .center { margin-top: 60px; } .fixed-compose { left: 0; } .page, .chat { margin-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><gcds-signature></gcds-signature><gcds-lang-toggle href="https://www.canada.ca/fr.html"></gcds-lang-toggle></div>
+    <div class="topbar"><span>Canada Business Answers</span><gcds-button size="small" id="auth">Sign in</gcds-button></div>
+  </header>
+  <p id="gcds-error" class="notice" role="alert" hidden>GC Design System could not load. Check your internet connection and reload the page.</p>
+  <noscript><p class="notice">JavaScript is required to use this prototype.</p></noscript>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <button class="toggle" aria-label="Collapse navigation" aria-expanded="true" aria-controls="nav side-content profile" id="toggle-nav"><img alt=""></button>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div id="side-content"></div>
+      <button type="button" class="profile" id="profile" aria-label="Profile settings for John Dutton, Dutton Ranch Inc." aria-haspopup="dialog" aria-controls="profile-settings" hidden><span class="avatar" aria-hidden="true">JD</span><span class="profile-details"><strong>John Dutton</strong><br><span class="muted small">Dutton Ranch Inc.</span></span></button>
+    </aside>
+    <div class="content">
+      <gcds-side-nav class="mobile-menu" id="mobile-navigation" label="Main navigation"></gcds-side-nav>
+      <main class="workspace" id="app" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog class="settings-dialog" id="profile-settings" aria-labelledby="settings-title" aria-describedby="settings-description">
+    <gcds-heading tag="h2" id="settings-title" tabindex="-1" autofocus margin-top="0" margin-bottom="100">Profile settings</gcds-heading>
+    <gcds-text margin-bottom="0" text-role="secondary" size="small" id="settings-description" class="muted">Prototype preferences are kept until you refresh this page. They do not change the page language or appearance, or send notifications.</gcds-text>
+    <gcds-select select-id="settings-language" name="language" label="Language">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </gcds-select>
+    <gcds-select select-id="settings-notifications" name="notifications" label="Notifications">
+      <option value="off">Off</option>
+      <option value="on">On</option>
+    </gcds-select>
+    <gcds-select select-id="settings-theme" name="theme" label="Display theme">
+      <option value="system">System default</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </gcds-select>
+    <div class="actions">
+      <gcds-button type="button" size="small" id="save-settings">Save preferences</gcds-button>
+      <gcds-button type="button" size="small" button-role="secondary" id="cancel-settings">Cancel</gcds-button>
+    </div>
+  </dialog>
+  <script>
+    const app = document.querySelector('#app');
+    const nav = document.querySelector('#nav');
+    const mobileNav = document.querySelector('#mobile-navigation');
+    const side = document.querySelector('#side-content');
+    const profile = document.querySelector('#profile');
+    const settingsDialog = document.querySelector('#profile-settings');
+    const preferences = { language: 'en', notifications: 'off', theme: 'system' };
+    const auth = document.querySelector('#auth');
+    const inbox = [
+      { id: 'nuans-review', unread: true, from: 'Corporations Canada', date: 'September 15, 2026', reference: 'CX-2026-04811', subject: 'Your Nuans application is under review', preview: 'An officer has been assigned to review your application. You will be notified by email once a decision is made.', body: ['Hello John Dutton,', 'Your Nuans application for Dutton Ranch Inc. has been assigned to an officer and is now under review.', 'Most reviews are completed within 5 business days. If we need more information, the officer will contact you at the email address on file.', 'You will receive an email with the result once a decision has been made. You do not need to take any action at this time.', 'Corporations Canada'], action: ['View application', 'application'] },
+      { id: 'funding-match', unread: true, from: 'Canada Business Answers', date: 'September 14, 2026', subject: '2 new funding opportunities match your business', preview: 'Based on your business profile, we found new programs you may be eligible for.', body: ['Hello John Dutton,', 'Based on your business profile and your roadmap “Expanding into Quebec”, we found 2 new funding programs that may be a good fit for Dutton Ranch Inc.', 'Review each program to confirm that you meet the eligibility requirements before applying. Application deadlines may apply.', 'Canada Business Answers'], action: ['View funding opportunities', 'funding'] },
+      { id: 'nuans-received', unread: false, from: 'Corporations Canada', date: 'September 12, 2026', reference: 'CX-2026-04811', subject: 'We received your Nuans application', preview: 'Thank you for your submission. Keep your application number for your records.', body: ['Hello John Dutton,', 'Thank you. We received your Nuans application on September 12, 2026.', 'Your application number is CX-2026-04811. Keep this number for your records and include it in any correspondence with us.', 'You can check the status of your application at any time in Canada Business Answers.', 'Corporations Canada'], action: ['View application', 'application'] },
+      { id: 'roadmap-saved', unread: false, from: 'Canada Business Answers', date: 'August 23, 2026', subject: 'Your roadmap “Expanding into Quebec” was saved', preview: 'You can return to your roadmap at any time to track your progress.', body: ['Hello John Dutton,', 'Your roadmap “Expanding into Quebec” has been saved to your account.', 'It includes 4 steps to help you expand your IT business into Quebec. You can return at any time to mark steps as complete and find related programs and services.', 'Canada Business Answers'], action: ['Open roadmap', 'overview'] },
+      { id: 'profile-updated', unread: false, from: 'My ISED account', date: 'July 30, 2026', subject: 'Your business profile was updated', preview: 'Changes were made to your business profile. If you did not make these changes, contact us.', body: ['Hello John Dutton,', 'The business profile for Dutton Ranch Inc. was updated on July 30, 2026.', 'If you made this change, no further action is required. If you did not make this change, contact us right away so we can help secure your account.', 'My ISED account'], action: ['View business profile', 'profile'] }
+    ];
+    const state = { signed: false, page: 'home', tab: 'question', filter: 'All', feedback: {}, navOpen: true, conversationsOpen: true, activeSidebar: 'nav:home', messages: [], sampleConversation: false, fundingSample: false, fundingStep: false, busy: false, error: '', requestId: 0, controller: null, addressMessage: '', addressDraft: '', addressNotice: '', messageId: '' };
+    const icons = {
+    "013d7":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUgbmF2IGJhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00LjE2NjY3IDIuNUgxNS44MzMzQzE2Ljc1MzggMi41IDE3LjUgMy4yNDYxOSAxNy41IDQuMTY2NjdWMTUuODMzM0MxNy41IDE2Ljc1MzggMTYuNzUzOCAxNy41IDE1LjgzMzMgMTcuNUg0LjE2NjY3QzMuMjQ2MTkgMTcuNSAyLjUgMTYuNzUzOCAyLjUgMTUuODMzM1Y0LjE2NjY3QzIuNSAzLjI0NjE5IDMuMjQ2MTkgMi41IDQuMTY2NjcgMi41WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzI2Mzc0QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik03LjUgMi41VjE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMyNjM3NEEiLz4KPC9nPgo8L3N2Zz4K",
+    "045e7":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJHcm93dGgiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTEuNjY2NyA3Ljk0NjY3VjUuODMzMzNDMTEuNjY2NyA0Ljk0OTI4IDEyLjAxNzkgNC4xMDE0MyAxMi42NDMgMy40NzYzMUMxMy4yNjgxIDIuODUxMTkgMTQuMTE1OSAyLjUgMTUgMi41SDE2LjI1QzE2LjM2MDUgMi41IDE2LjQ2NjUgMi41NDM5IDE2LjU0NDYgMi42MjIwNEMxNi42MjI4IDIuNzAwMTggMTYuNjY2NyAyLjgwNjE2IDE2LjY2NjcgMi45MTY2N1Y0LjE2NjY3QzE2LjY2NjcgNS4wNTA3MiAxNi4zMTU1IDUuODk4NTcgMTUuNjkwNCA2LjUyMzY5QzE1LjA2NTIgNy4xNDg4MSAxNC4yMTc0IDcuNSAxMy4zMzMzIDcuNUMxMi40NDkzIDcuNSAxMS42MDE0IDcuODUxMTkgMTAuOTc2MyA4LjQ3NjMxQzEwLjM1MTIgOS4xMDE0MyAxMCA5Ljk0OTI4IDEwIDEwLjgzMzNDMTAgMTIuNSAxMC44MzMzIDEzLjMzMzMgMTAuODMzMyAxNUMxMC44MzMzIDE1LjkwMTUgMTAuNTQwOSAxNi43Nzg4IDEwIDE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTMuMzMzMzMgNy41QzMuOTUyMzcgNy4wMzU3MiA0LjY4ODQ3IDYuNzUyOTkgNS40NTkxNCA2LjY4MzVDNi4yMjk4MiA2LjYxNDAxIDcuMDA0NjIgNi43NjA1IDcuNjk2NzIgNy4xMDY1NUM4LjM4ODgzIDcuNDUyNjEgOC45NzA5IDcuOTg0NTUgOS4zNzc3MSA4LjY0Mjc5QzkuNzg0NTIgOS4zMDEwMiAxMCAxMC4wNTk1IDEwIDEwLjgzMzNDOS4zODA5NiAxMS4yOTc2IDguNjQ0ODYgMTEuNTgwMyA3Ljg3NDE5IDExLjY0OThDNy4xMDM1MiAxMS43MTkzIDYuMzI4NzIgMTEuNTcyOCA1LjYzNjYxIDExLjIyNjhDNC45NDQ1IDEwLjg4MDcgNC4zNjI0MyAxMC4zNDg4IDMuOTU1NjIgOS42OTA1NUMzLjU0ODgxIDkuMDMyMzEgMy4zMzMzMyA4LjI3MzggMy4zMzMzMyA3LjVaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik00LjE2NjY3IDE3LjVIMTUuODMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K",
+    "0694b":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJBcHBsaWNhdGlvbnMiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNNy41IDEuNjY2NjdIMTIuNUMxMi45NjAyIDEuNjY2NjcgMTMuMzMzMyAyLjAzOTc2IDEzLjMzMzMgMi41VjQuMTY2NjdDMTMuMzMzMyA0LjYyNjkgMTIuOTYwMiA1IDEyLjUgNUg3LjVDNy4wMzk3NiA1IDYuNjY2NjcgNC42MjY5IDYuNjY2NjcgNC4xNjY2N1YyLjVDNi42NjY2NyAyLjAzOTc2IDcuMDM5NzYgMS42NjY2NyA3LjUgMS42NjY2N1oiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMxRjQ5N0EiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMTMuMzMzMyAzLjMzMzMzSDE1QzE1LjQ0MiAzLjMzMzMzIDE1Ljg2NTkgMy41MDg5MyAxNi4xNzg1IDMuODIxNDlDMTYuNDkxMSA0LjEzNDA1IDE2LjY2NjcgNC41NTc5NyAxNi42NjY3IDVWMTYuNjY2N0MxNi42NjY3IDE3LjEwODcgMTYuNDkxMSAxNy41MzI2IDE2LjE3ODUgMTcuODQ1MkMxNS44NjU5IDE4LjE1NzcgMTUuNDQyIDE4LjMzMzMgMTUgMTguMzMzM0g1QzQuNTU3OTcgMTguMzMzMyA0LjEzNDA1IDE4LjE1NzcgMy44MjE0OSAxNy44NDUyQzMuNTA4OTMgMTcuNTMyNiAzLjMzMzMzIDE3LjEwODcgMy4zMzMzMyAxNi42NjY3VjVDMy4zMzMzMyA0LjU1Nzk3IDMuNTA4OTMgNC4xMzQwNSAzLjgyMTQ5IDMuODIxNDlDNC4xMzQwNSAzLjUwODkzIDQuNTU3OTcgMy4zMzMzMyA1IDMuMzMzMzNINi42NjY2NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzFGNDk3QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMCA5LjE2NjY3SDEzLjMzMzMiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMxRjQ5N0EiLz4KPHBhdGggaWQ9IlZlY3Rvcl80IiBkPSJNMTAgMTMuMzMzM0gxMy4zMzMzIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMUY0OTdBIi8+CjxwYXRoIGlkPSJWZWN0b3JfNSIgZD0iTTYuNjY2NjcgOS4xNjY2N0g2LjY3NSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzFGNDk3QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzYiIGQ9Ik02LjY2NjY3IDEzLjMzMzNINi42NzUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMxRjQ5N0EiLz4KPC9nPgo8L3N2Zz4K",
+    "1b198":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJOZXcgY2hhdCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOC4zMzI5IDE0LjE2NjdDMTguMzMyOSAxNC42MDg3IDE4LjE1NzMgMTUuMDMyNiAxNy44NDQ4IDE1LjM0NTJDMTcuNTMyMiAxNS42NTc3IDE3LjEwODMgMTUuODMzMyAxNi42NjYzIDE1LjgzMzNINS42ODk1OUM1LjI0NzYgMTUuODMzNCA0LjgyMzc1IDE2LjAwOTEgNC41MTEyNiAxNi4zMjE3TDIuNjc2MjYgMTguMTU2N0MyLjU5MzUxIDE4LjIzOTQgMi40ODgxIDE4LjI5NTcgMi4zNzMzMyAxOC4zMTg2QzIuMjU4NTcgMTguMzQxNCAyLjEzOTYyIDE4LjMyOTcgMi4wMzE1MiAxOC4yODQ5QzEuOTIzNDEgMTguMjQwMSAxLjgzMTAxIDE4LjE2NDMgMS43NjYgMTguMDY3QzEuNzAwOTggMTcuOTY5NyAxLjY2NjI3IDE3Ljg1NTMgMS42NjYyNiAxNy43MzgzVjQuMTY2NjdDMS42NjYyNiAzLjcyNDY0IDEuODQxODUgMy4zMDA3MiAyLjE1NDQyIDIuOTg4MTZDMi40NjY5OCAyLjY3NTU5IDIuODkwOSAyLjUgMy4zMzI5MyAyLjVIMTYuNjY2M0MxNy4xMDgzIDIuNSAxNy41MzIyIDIuNjc1NTkgMTcuODQ0OCAyLjk4ODE2QzE4LjE1NzMgMy4zMDA3MiAxOC4zMzI5IDMuNzI0NjQgMTguMzMyOSA0LjE2NjY3VjE0LjE2NjdaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik0xMCA2LjY2NzQ4VjExLjY2NzUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTcuNSA5LjE2NzQ4SDEyLjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==",
+    "473e5":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJCdXNpbmVzcyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik04LjMzMzMzIDEwSDExLjY2NjciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTguMzMzMzMgNi42NjY2N0gxMS42NjY3IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMS42NjY3IDE3LjVWMTVDMTEuNjY2NyAxNC41NTggMTEuNDkxMSAxNC4xMzQgMTEuMTc4NSAxMy44MjE1QzEwLjg2NTkgMTMuNTA4OSAxMC40NDIgMTMuMzMzMyAxMCAxMy4zMzMzQzkuNTU3OTcgMTMuMzMzMyA5LjEzNDA1IDEzLjUwODkgOC44MjE0OSAxMy44MjE1QzguNTA4OTMgMTQuMTM0IDguMzMzMzMgMTQuNTU4IDguMzMzMzMgMTVWMTcuNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPHBhdGggaWQ9IlZlY3Rvcl80IiBkPSJNNSA4LjMzMzMzSDMuMzMzMzNDMi44OTEzMSA4LjMzMzMzIDIuNDY3MzggOC41MDg5MyAyLjE1NDgyIDguODIxNDlDMS44NDIyNiA5LjEzNDA1IDEuNjY2NjcgOS41NTc5NyAxLjY2NjY3IDEwVjE1LjgzMzNDMS42NjY2NyAxNi4yNzU0IDEuODQyMjYgMTYuNjk5MyAyLjE1NDgyIDE3LjAxMThDMi40NjczOCAxNy4zMjQ0IDIuODkxMzEgMTcuNSAzLjMzMzMzIDE3LjVIMTYuNjY2N0MxNy4xMDg3IDE3LjUgMTcuNTMyNiAxNy4zMjQ0IDE3Ljg0NTIgMTcuMDExOEMxOC4xNTc3IDE2LjY5OTMgMTguMzMzMyAxNi4yNzU0IDE4LjMzMzMgMTUuODMzM1Y3LjVDMTguMzMzMyA3LjA1Nzk3IDE4LjE1NzcgNi42MzQwNSAxNy44NDUyIDYuMzIxNDlDMTcuNTMyNiA2LjAwODkzIDE3LjEwODcgNS44MzMzMyAxNi42NjY3IDUuODMzMzNIMTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfNSIgZD0iTTUgMTcuNVY0LjE2NjY3QzUgMy43MjQ2NCA1LjE3NTU5IDMuMzAwNzIgNS40ODgxNiAyLjk4ODE2QzUuODAwNzIgMi42NzU1OSA2LjIyNDY0IDIuNSA2LjY2NjY3IDIuNUgxMy4zMzMzQzEzLjc3NTQgMi41IDE0LjE5OTMgMi42NzU1OSAxNC41MTE4IDIuOTg4MTZDMTQuODI0NCAzLjMwMDcyIDE1IDMuNzI0NjQgMTUgNC4xNjY2N1YxNy41IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=",
+    "58612":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUgbmF2IGJhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00LjE2NjY3IDIuNUgxNS44MzMzQzE2Ljc1MzggMi41IDE3LjUgMy4yNDYxOSAxNy41IDQuMTY2NjdWMTUuODMzM0MxNy41IDE2Ljc1MzggMTYuNzUzOCAxNy41IDE1LjgzMzMgMTcuNUg0LjE2NjY3QzMuMjQ2MTkgMTcuNSAyLjUgMTYuNzUzOCAyLjUgMTUuODMzM1Y0LjE2NjY3QzIuNSAzLjI0NjE5IDMuMjQ2MTkgMi41IDQuMTY2NjcgMi41WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzI2Mzc0QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik03LjUgMi41VjE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMyNjM3NEEiLz4KPC9nPgo8L3N2Zz4K",
+    "6b1b3":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUgbmF2IGJhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00LjE2NjY3IDIuNUgxNS44MzMzQzE2Ljc1MzggMi41IDE3LjUgMy4yNDYxOSAxNy41IDQuMTY2NjdWMTUuODMzM0MxNy41IDE2Ljc1MzggMTYuNzUzOCAxNy41IDE1LjgzMzMgMTcuNUg0LjE2NjY3QzMuMjQ2MTkgMTcuNSAyLjUgMTYuNzUzOCAyLjUgMTUuODMzM1Y0LjE2NjY3QzIuNSAzLjI0NjE5IDMuMjQ2MTkgMi41IDQuMTY2NjcgMi41WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzI2Mzc0QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik03LjUgMi41VjE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMyNjM3NEEiLz4KPC9nPgo8L3N2Zz4K",
+    "a045d":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJSb2FkbWFwcyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMCAxNC4xNjY3VjE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfMiIgZD0iTTEwIDQuMTY2NjdWMi41IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik0xMCA3LjVWMTAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTEuNzMwODMgMTUuMzc0MkMxLjY1OTcyIDE1LjYyMjMgMS42NDcyMSAxNS44ODM1IDEuNjk0MjkgMTYuMTM3M0MxLjc0MTM3IDE2LjM5MTEgMS44NDY3NCAxNi42MzA1IDIuMDAyMTEgMTYuODM2NkMyLjE1NzQ4IDE3LjA0MjcgMi4zNTg2IDE3LjIwOTkgMi41ODk2MSAxNy4zMjVDMi44MjA2MyAxNy40NDAyIDMuMDc1MjIgMTcuNTAwMSAzLjMzMzMzIDE3LjVIMTYuNjY2N0MxNi45MjQ4IDE3LjUwMDEgMTcuMTc5MyAxNy40NDAzIDE3LjQxMDQgMTcuMzI1M0MxNy42NDE0IDE3LjIxMDMgMTcuODQyNiAxNy4wNDMyIDE3Ljk5OCAxNi44MzcyQzE4LjE1MzUgMTYuNjMxMSAxOC4yNTkgMTYuMzkxOCAxOC4zMDYyIDE2LjEzODFDMTguMzUzNCAxNS44ODQ0IDE4LjM0MSAxNS42MjMxIDE4LjI3IDE1LjM3NUwxNC45MzY3IDMuNzA4MzNDMTQuODM3IDMuMzYwMDQgMTQuNjI2NyAzLjA1MzY5IDE0LjMzNzQgMi44MzU2NkMxNC4wNDgxIDIuNjE3NjMgMTMuNjk1NiAyLjQ5OTggMTMuMzMzMyAyLjVINi42NjY2N0M2LjMwNDQxIDIuNDk5OCA1Ljk1MTk1IDIuNjE3NjMgNS42NjI2NCAyLjgzNTY2QzUuMzczMzQgMy4wNTM2OSA1LjE2Mjk1IDMuMzYwMDQgNS4wNjMzMyAzLjcwODMzTDEuNzMwODMgMTUuMzc0MloiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+CjwvZz4KPC9zdmc+Cg==",
+    "a3f62":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJJbmJveCI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOC4zMzMzIDEwSDEzLjMzMzNMMTEuNjY2NyAxMi41SDguMzMzMzNMNi42NjY2NyAxMEgxLjY2NjY3IiBzdHJva2Utd2lkdGg9IjEuNjY2NjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJibGFjayIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik00LjU0MTY3IDQuMjU4MzNMMS42NjY2NyAxMFYxNUMxLjY2NjY3IDE1LjQ0MiAxLjg0MjI2IDE1Ljg2NTkgMi4xNTQ4MiAxNi4xNzg1QzIuNDY3MzggMTYuNDkxMSAyLjg5MTMxIDE2LjY2NjcgMy4zMzMzMyAxNi42NjY3SDE2LjY2NjdDMTcuMTA4NyAxNi42NjY3IDE3LjUzMjYgMTYuNDkxMSAxNy44NDUyIDE2LjE3ODVDMTguMTU3NyAxNS44NjU5IDE4LjMzMzMgMTUuNDQyIDE4LjMzMzMgMTVWMTBMMTUuNDU4MyA0LjI1ODMzQzE1LjMyMDQgMy45ODA2NiAxNS4xMDc2IDMuNzQ2OTggMTQuODQ0MSAzLjU4MzU3QzE0LjU4MDYgMy40MjAxNiAxNC4yNzY3IDMuMzMzNSAxMy45NjY3IDMuMzMzMzNINi4wMzMzM0M1LjcyMzI2IDMuMzMzNSA1LjQxOTM5IDMuNDIwMTYgNS4xNTU4NyAzLjU4MzU3QzQuODkyMzUgMy43NDY5OCA0LjY3OTY1IDMuOTgwNjYgNC41NDE2NyA0LjI1ODMzWiIgc3Ryb2tlLXdpZHRoPSIxLjY2NjY3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K",
+    "cc2d6":  "data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUgbmF2IGJhciI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00LjE2NjY3IDIuNUgxNS44MzMzQzE2Ljc1MzggMi41IDE3LjUgMy4yNDYxOSAxNy41IDQuMTY2NjdWMTUuODMzM0MxNy41IDE2Ljc1MzggMTYuNzUzOCAxNy41IDE1LjgzMzMgMTcuNUg0LjE2NjY3QzMuMjQ2MTkgMTcuNSAyLjUgMTYuNzUzOCAyLjUgMTUuODMzM1Y0LjE2NjY3QzIuNSAzLjI0NjE5IDMuMjQ2MTkgMi41IDQuMTY2NjcgMi41WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzI2Mzc0QSIvPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik03LjUgMi41VjE3LjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMyNjM3NEEiLz4KPC9nPgo8L3N2Zz4K"
+};
+    const asset = id => icons[id];
+    const escapeText = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const button = (label, action, css = 'btn secondary') => css === 'link'
+      ? `<button type="button" class="link" data-action="${action}">${label}</button>`
+      : `<gcds-button type="button" size="small" button-role="${css.includes('green') ? 'start' : css.includes('secondary') ? 'secondary' : 'primary'}" data-action="${action}">${label}</gcds-button>`;
+    const disclaimer = '<gcds-text margin-bottom="0" text-role="secondary" size="small" character-limit="false" class="disclaimer">AI can make mistakes. Always check your answers.</gcds-text>';
+    const feedback = (id, sampleRef = false) => `<div class="feedback" data-feedback-id="${id}"><gcds-text margin-bottom="0" size="small" text-role="secondary">Was this helpful?</gcds-text> ${button('Yes','feedback-yes')} ${button('No','feedback-no')} ${sampleRef ? '<gcds-text margin-bottom="0" size="small" text-role="secondary">Example ref. CBA-24Q7-K9M</gcds-text>' : ''}${state.feedback[id] ? '<gcds-text margin-bottom="0" size="small" text-role="secondary" role="status">Thanks for your feedback. (Prototype only.)</gcds-text>' : ''}</div>`;
+    const composer = (fixed = false, suggestions = '') => `<div class="${fixed ? 'fixed-compose' : ''}"><div class="${fixed ? 'fixed-compose-inner' : ''}">${suggestions}<form class="composer" data-form="question"><div class="composer-field"><gcds-input input-id="question" name="question" label="Ask anything about your business" hide-label maxlength="4000" ${state.busy ? 'disabled' : ''}></gcds-input><span class="composer-placeholder" aria-hidden="true">Ask anything about your business</span></div><gcds-button type="submit" disabled>${state.busy ? 'Sending…' : 'Send'}</gcds-button></form>${fixed ? disclaimer : ''}</div></div>`;
+    const chips = labels => `<div class="chips">${labels.map(x => `<button class="chip" data-query="${escapeText(x)}">${escapeText(x)}</button>`).join('')}</div>`;
+    const roadmapForm = () => `<form class="roadmap-form" data-form="roadmap"><gcds-select select-id="goal" name="goal" label="Your goal" default-value="Choose a goal"><option>Find funding</option><option>Start a business</option><option>Grow a business</option></gcds-select><gcds-input input-id="business" name="business" label="Type of business"></gcds-input><gcds-input input-id="location" name="location" label="City or town"></gcds-input><gcds-select select-id="stage" name="stage" label="Business stage" default-value="Choose a stage"><option>Starting up</option><option>Operating</option></gcds-select><gcds-button type="submit" size="small">Build roadmap</gcds-button></form>`;
+    const actionTabs = selected => `<nav class="tabs" aria-label="Choose an action"><ul><li><button type="button" aria-pressed="${selected === 'question'}" class="tab ${selected === 'question' ? 'selected' : ''}" data-action="question-tab">Ask a question</button></li><li><button type="button" aria-pressed="${selected === 'roadmap'}" class="tab ${selected === 'roadmap' ? 'selected' : ''}" data-action="roadmap-tab">Build a roadmap</button></li></ul></nav>`;
+    function renderNav() {
+      const links = [['New conversation','home','1b198'], ...(state.signed ? [['Roadmaps','roadmaps','a045d'],['Applications','applications','0694b'],['Messages','messages','a3f62'],['Funding opportunities','funding','045e7'],['Business profile','profile','473e5']] : [])];
+      nav.innerHTML = links.map(([label, page, icon]) => {
+        const count = label === 'Messages' ? inbox.filter(m => m.unread).length : label === 'Funding opportunities' ? 2 : 0;
+        const accessibleName = count ? `${label}, ${count} unread` : label;
+        const selected = state.activeSidebar === `nav:${page}`;
+        return `<div class="nav-entry${count ? ' has-badge' : ''}"><gcds-nav-link href="#${page}" data-action="${page}" title="${accessibleName}" ${selected ? 'current' : ''}><span class="nav-item"><span class="nav-icon" aria-hidden="true" style="--nav-icon: url('${asset(icon)}')"></span><span class="nav-label">${label}</span>${count ? `<span class="visually-hidden">, ${count} unread</span>` : ''}</span></gcds-nav-link>${count ? `<span class="badge" aria-hidden="true">${count}</span>` : ''}</div>`;
+      }).join('');
+      side.hidden = !state.navOpen;
+      profile.hidden = !state.signed;
+      document.querySelector('.layout').classList.toggle('nav-collapsed', !state.navOpen);
+      document.querySelector('#toggle-nav').setAttribute('aria-expanded', String(state.navOpen));
+      document.querySelector('#toggle-nav').setAttribute('aria-label', state.navOpen ? 'Collapse navigation' : 'Expand navigation');
+      document.querySelector('#toggle-nav img').src = asset(state.navOpen ? (state.signed ? '58612' : '6b1b3') : (state.signed ? '013d7' : 'cc2d6'));
+      auth.textContent = state.signed ? 'Sign out' : 'Sign in';
+      auth.setAttribute('button-role', state.signed ? 'secondary' : 'primary');
+      const conversationLink = (label, action) => {
+        const selected = state.activeSidebar === `conversation:${action}`;
+        return `<gcds-nav-link href="#${action}" data-action="${action}" ${selected ? 'current' : ''}>${label}</gcds-nav-link>`;
+      };
+      side.innerHTML = state.signed ? `<div class="conversations"><gcds-side-nav label="Conversations"><span slot="home" hidden></span><gcds-nav-group menu-label="Conversations" open-trigger="Conversations" close-trigger="Conversations" ${state.conversationsOpen ? 'open' : ''}>${conversationLink('Expanding into Quebec','overview')}${conversationLink('Update my mailing address','address')}${conversationLink('Hiring a junior developer','hiring')}</gcds-nav-group></gcds-side-nav></div>` : `<div class="side-section"><gcds-heading tag="h4" margin-top="0">Tailor your experience</gcds-heading><gcds-text margin-bottom="0">Sign in with your My ISED account to save roadmaps and conversations, view messages, and manage your business profile.</gcds-text>${button('Sign in','sign-in','btn')}</div>`;
+      const group = side.querySelector('gcds-nav-group');
+      if (group) group.addEventListener('click', event => {
+        if (event.target === group) state.conversationsOpen = group.open;
+      });
+      mobileNav.innerHTML = `<span slot="home" hidden></span>${links.map(([label, page]) => {
+        const count = label === 'Messages' ? inbox.filter(m => m.unread).length : label === 'Funding opportunities' ? 2 : 0;
+        const selected = state.activeSidebar === `nav:${page}`;
+        return `<gcds-nav-link class="mobile-main-link" href="#${page}" data-action="${page}" ${selected ? 'current' : ''}>${label}${count ? ` <span class="badge" aria-hidden="true">${count}</span><span class="visually-hidden">, ${count} unread</span>` : ''}</gcds-nav-link>`;
+      }).join('')}${state.signed ? `<gcds-nav-group class="conversations" menu-label="Conversations" open-trigger="Conversations" close-trigger="Conversations" ${state.conversationsOpen ? 'open' : ''}>${conversationLink('Expanding into Quebec','overview')}${conversationLink('Update my mailing address','address')}${conversationLink('Hiring a junior developer','hiring')}</gcds-nav-group><li><button type="button" class="profile" id="mobile-profile" aria-label="Profile settings for John Dutton, Dutton Ranch Inc." aria-haspopup="dialog" aria-controls="profile-settings"><span class="avatar" aria-hidden="true">JD</span><span class="profile-details"><strong>John Dutton</strong><br><span class="muted small">Dutton Ranch Inc.</span></span></button></li>` : `<li class="side-section"><gcds-heading tag="h4" margin-top="0">Tailor your experience</gcds-heading><gcds-text margin-bottom="0">Sign in with your My ISED account to save roadmaps and conversations, view messages, and manage your business profile.</gcds-text>${button('Sign in','sign-in','btn')}</li>`}`;
+      const mobileGroup = mobileNav.querySelector('gcds-nav-group.conversations');
+      if (mobileGroup) mobileGroup.addEventListener('click', event => {
+        if (event.target === mobileGroup) state.conversationsOpen = mobileGroup.open;
+      });
+    }
+    function home() {
+      return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Check my Nuans application status','Update my mailing address', ...(state.signed ? ['Find funding to expand','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
+    }
+    const bubble = text => `<gcds-text margin-bottom="0" character-limit="false" class="bubble chat-message">${escapeText(text)}</gcds-text>`;
+    function chatPage() {
+      let html = '';
+      if (state.page === 'address' || state.page === 'address-confirm' || state.page === 'address-done') {
+        html = bubble('Update my mailing address') + `<gcds-text margin-bottom="0" class="response">Your current sample mailing address is 45 Elgin Street, Ottawa, ON K1P 5K6. What would you like to update it to?</gcds-text>${feedback('address-initial', true)}${state.addressNotice ? `<gcds-text margin-bottom="0" class="notice" role="status">${escapeText(state.addressNotice)}</gcds-text>` : ''}`;
+        if (state.page !== 'address') html += bubble(state.addressMessage);
+        if (state.page === 'address-confirm') html += `<gcds-text margin-bottom="0">For this prototype, please confirm the sample change below.</gcds-text><div class="card"><strong>Update mailing address</strong><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted"><strong>Current</strong> 45 Elgin Street, Ottawa, ON K1P 5K6</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted chat-message"><strong>New</strong> ${escapeText(state.addressDraft)}</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted">This is a demonstration; no account information will be changed.</gcds-text><div class="actions">${button('Confirm change','address-done','btn')} ${button('Cancel','address-cancel')}</div></div>${feedback('address-confirm')}`;
+        if (state.page === 'address-done') html += `<div class="success"><gcds-heading tag="h2" margin-top="0" margin-bottom="0">Sample mailing address updated</gcds-heading><gcds-text margin-bottom="0" class="chat-message">The sample profile now shows ${escapeText(state.addressDraft)}</gcds-text></div><div class="action-line">${button('View business profile','profile','link')} &nbsp; ${button('Undo this change','address-undo','link')}</div>${feedback('address-done', true)}`;
+      } else if (state.page === 'application') {
+        html = bubble('Check my Nuans application status') + `<gcds-text margin-bottom="0">Here is the latest update on your Nuans application.</gcds-text><div class="card"><div class="actions"><strong>Nuans application</strong><span style="flex:1"></span><span class="tag status">Under review</span></div><gcds-text margin-bottom="0" size="small" class="small"><strong>Submitted</strong> September 12, 2026</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Application number</strong> CX-2026-04811</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Next step</strong> An officer is reviewing your application. You will receive the result by email.</gcds-text><div class="action-line">${button('View in Applications','applications','link')}</div></div><gcds-text margin-bottom="0">Want me to notify you if the status changes?</gcds-text>${feedback('application', true)}`;
+      }
+      const suggestions = state.page === 'application' ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Yes, notify me.','How will the officer contact me?'])}</div>` : state.page === 'address' ? `<div class="suggestions"><strong>Try an example</strong><div class="chips"><button type="button" class="chip" data-action="address-example">Use the sample address</button></div></div>` : '';
+      return `<div class="chat">${html}</div>${composer(true, suggestions)}`;
+    }
+    const hiringMessages = [
+      { role: 'user', content: 'I want to hire a junior developer for my business. Where should I start?' },
+      { role: 'assistant', content: 'Start by defining the work you need help with, the skills that are essential on day one, and the support you can provide. Decide whether the position will be full-time, part-time or a fixed-term role, and set a realistic budget for compensation and equipment.' },
+      { role: 'user', content: 'What should I include in the job posting?' },
+      { role: 'assistant', content: 'Describe the team, the main responsibilities, the location or remote-work expectations, and the skills needed for the role. Separate essential requirements from skills the candidate can learn on the job. Include the compensation range and explain how to apply.' },
+      { role: 'user', content: 'How can I make the hiring process fair for junior candidates?' },
+      { role: 'assistant', content: 'Use the same job-related criteria for every applicant and ask consistent interview questions. Allow candidates to demonstrate skills through school, personal or volunteer projects, not only paid experience. Provide reasonable accommodations and tell candidates what to expect at each stage.' },
+      { role: 'user', content: 'What should I prepare before making an offer?' },
+      { role: 'assistant', content: 'Confirm your budget and the intended start date, and prepare a written offer that describes pay, hours, location and other relevant terms. Review the employment standards and payroll obligations that apply to your business and location before hiring.' },
+      { role: 'user', content: 'Do I need to think about payroll before they start?' },
+      { role: 'assistant', content: 'Yes. Plan how you will register and administer payroll, make the required deductions, issue pay statements and keep records. The details depend on your circumstances; check current guidance from the Canada Revenue Agency and the employment standards authority for your jurisdiction.' },
+      { role: 'user', content: 'What would a good first week look like?' },
+      { role: 'assistant', content: 'Before the first day, arrange the developer’s equipment, accounts and access. Introduce the team, explain how you communicate and review work, and assign a small, well-scoped task. Schedule time for questions and regular check-ins so the new employee can get support.' },
+      { role: 'user', content: 'Can you summarize the next steps?' },
+      { role: 'assistant', content: '1. Define the role, working arrangements and budget.\n2. Write an inclusive job posting and choose consistent selection criteria.\n3. Interview candidates and prepare an offer.\n4. Check applicable employment and payroll requirements.\n5. Set up equipment, access and an onboarding plan.' }
+    ];
+    function liveChat() {
+      const messages = state.messages.map((message, index) => message.role === 'user'
+        ? bubble(message.content)
+        : `<div class="response"><span class="visually-hidden">Assistant: </span><gcds-text margin-bottom="0" class="chat-message">${escapeText(message.content)}</gcds-text>${feedback(`message-${index}`)}</div>`).join('');
+      const error = state.error ? `<div class="chat-error" role="alert"><gcds-text margin-bottom="0">${escapeText(state.error)}</gcds-text> ${state.messages.at(-1)?.role === 'user' ? button('Retry','retry-chat') : ''}</div>` : '';
+      return `<div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}${error}</div>${composer(true)}`;
+    }
+    function roadmaps() {
+      return `<div class="page compact"><gcds-heading tag="h1">Roadmaps</gcds-heading><gcds-text margin-bottom="0">Roadmaps outline a detailed step by step guide to achieve your business goals.</gcds-text><div class="action-line">${button('Create new roadmap','create-roadmap','btn green')}</div><div class="card row"><div><strong>Expanding into Quebec</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 1 of 4 steps<br>Last updated today</gcds-text></div>${button('Open','overview')}</div><div class="card row"><div><strong>Incorporating my business</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 0 of 6 steps<br>Last updated on July 22nd, 2026</gcds-text></div>${button('Open','overview')}</div></div>${composer(true)}`;
+    }
+    function applications() {
+      return `<div class="page compact"><gcds-heading tag="h1">Applications</gcds-heading><gcds-text margin-bottom="0">View the status of your applications.</gcds-text><div class="card row"><div><strong>Nuans application</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Under review<br>Submitted September 12, 2026<br>Application number CX-2026-04811</gcds-text></div>${button('Open','application')}</div></div>${composer(true)}`;
+    }
+    function messagesPage() {
+      const unread = inbox.filter(m => m.unread).length;
+      return `<div class="page compact"><gcds-heading tag="h1">Messages</gcds-heading><gcds-text margin-bottom="0">Updates about your applications, roadmaps and account. ${unread ? `You have ${unread} unread ${unread === 1 ? 'message' : 'messages'}.` : 'You have no unread messages.'}</gcds-text>${inbox.map(m => `<div class="card row message-item${m.unread ? ' unread' : ''}"><div><div class="message-meta">${m.unread ? '<span class="tag new">New</span>' : ''}<strong>${m.subject}</strong></div><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">${m.from}<br>${m.date}</gcds-text><gcds-text margin-bottom="0" size="small">${m.preview}</gcds-text></div>${button('Open',`message-${m.id}`)}</div>`).join('')}</div>${composer(true)}`;
+    }
+    function messagePage() {
+      const m = inbox.find(item => item.id === state.messageId) || inbox[0];
+      return `<div class="page compact"><div class="actions">${button('Back to messages','messages','link')}</div><div class="message-header"><gcds-heading tag="h1" margin-top="300" margin-bottom="150">${m.subject}</gcds-heading><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted"><strong>From:</strong> ${m.from}<br><strong>Date:</strong> ${m.date}${m.reference ? `<br><strong>Reference:</strong> ${m.reference}` : ''}</gcds-text></div><div class="message-body">${m.body.map(p => `<gcds-text>${p}</gcds-text>`).join('')}</div>${m.action ? `<div class="action-line">${button(m.action[0], m.action[1])}</div>` : ''}</div>${composer(true)}`;
+    }
+    function createRoadmap() { return `<div class="center roadmap-center"><gcds-heading tag="h1" margin-bottom="100">Where are you in your journey?</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">I can help build a step by step Roadmap.</gcds-text>${actionTabs('roadmap')}${roadmapForm()}${disclaimer}</div>`; }
+    function overview() {
+      const steps = [
+        { name: 'Register your business', description: 'Before you start operating in Quebec, register your business there and check for other permits your activities need.' },
+        { name: 'Plan for French-language requirements', description: 'Quebec clients expect to be served in French. Plan French versions of the documents they see.' },
+        { name: 'Check Quebec sales tax (QST)', description: 'Find out whether you need to register for the QST once you have customers in Quebec.' },
+        { name: 'Line up funding', description: 'These programs match an established business that is growing. Check each program page to confirm you are eligible.' }
+      ];
+      return `<div class="page"><div class="actions">${button('Start over','create-roadmap','link')}<span style="flex:1"></span>${button('Print roadmap','print')} ${button('Sign in to save roadmap','sign-in','btn')}</div><gcds-heading tag="h1" margin-top="650">Your roadmap</gcds-heading><gcds-heading tag="h2">Overview</gcds-heading><gcds-text margin-bottom="0">Here’s a 4 step roadmap that helps you start exploring your IT business in Quebec.</gcds-text>${steps.map((step,i) => `<div class="card"><gcds-heading tag="h3" margin-top="0" margin-bottom="125">${i === 3 ? button(`Step ${i+1}: ${step.name}`,'funding-step','link') : `<button type="button" class="link">Step ${i+1}: ${step.name}</button>`}</gcds-heading><gcds-text margin-bottom="0">${step.description}</gcds-text>${i === 0 ? `<gcds-checkboxes name="registration" legend="Registration tasks" options='[{"id":"register","value":"register","label":"Register with the Registraire des entreprises","checked":true},{"id":"permits","value":"permits","label":"Find other permits and licences for your activities in Quebec","checked":true}]'></gcds-checkboxes>` : ''}<gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted">Last updated: 2026-08-23</gcds-text></div>`).join('')}</div>${composer(true)}`;
+    }
+    const programs = [
+      {name:'BDC Financing for Tech Companies', tags:['Loan','Canada-wide'], category:'Loans', match:'✓ Top match', matchClass:'match', source:'BDC', url:'https://www.bdc.ca/en/financing', description:'BDC’s Loan for Tech Companies provides flexible, non-dilutive growth financing for Canadian technology businesses.', offers:'Loans for businesses in the technology sector.', eligibility:'Canadian technology businesses.', reason:'You run an operating technology services business.', deadline:'January 20th, 2027'},
+      {name:'BDC Growth and Transition Capital', tags:['Grant','Canada-wide'], category:'Grants', match:'Strong match', matchClass:'strong-match', source:'BDC', url:'https://www.bdc.ca/en/financing', description:'Explore financing options to support your business growth.', offers:'Growth financing for established Canadian companies.', eligibility:'Established Canadian businesses that are growing or changing ownership.', reason:'Your business is past the start-up stage.', deadline:'June 28th, 2027'},
+      {name:'NRC Industrial Research Assistance Program (IRAP)', tags:['Loan','Canada-wide'], category:'Loans', match:'Possible match', matchClass:'possible-match', source:'NRC', url:'https://nrc.canada.ca/en/support-technology-innovation/nrc-irap', description:'Explore the NRC Industrial Research Assistance Program for support with technology innovation.', offers:'Advice and funding for innovative technology projects.', eligibility:'Canadian small and medium businesses with 500 or fewer employees.', reason:'You build technology for clients. Less likely if you only provide services.', deadline:'May 1st, 2027'}
+    ];
+    function fundingContent(step = false) {
+      const shown = programs.filter(p => state.filter === 'All' || p.category === state.filter || p.tags.includes(state.filter));
+      return `${step ? `<div class="actions">${button('Back to overview','overview','link')}<span style="flex:1"></span>${button('Print roadmap','print')} ${button('Sign in to save roadmap','sign-in','btn')}</div><gcds-text margin-bottom="0" style="margin-top:52px">Step 4 of 4</gcds-text><gcds-heading tag="h2">Line up funding</gcds-heading>` : '<gcds-heading tag="h1">Funding opportunities</gcds-heading>'}<gcds-text margin-bottom="0">These programs match your goal, industry and location. Check each program page to confirm you are eligible.</gcds-text><div class="filters"><strong>Showing ${shown.length} of ${programs.length} sample programs</strong></div><div class="chips">${['All','Canada-wide','Loans','Grants','Ontario'].map(f => `<button class="pill ${state.filter === f ? 'active' : ''}" aria-pressed="${state.filter === f}" data-filter="${f}">${f}</button>`).join('')}</div>${shown.map(p => `<div class="card"><gcds-heading tag="h3" margin-top="0" margin-bottom="125"><gcds-link href="${p.url}">${p.name}</gcds-link></gcds-heading><div class="actions"><span class="tag ${p.matchClass}">${p.match}</span> ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div><gcds-text margin-bottom="0" style="margin:32px 0 24px">${p.description}</gcds-text><gcds-details details-title="More details"><div class="program-details"><gcds-text margin-bottom="0"><strong>What it offers</strong></gcds-text><ul><li>${escapeText(p.offers)}</li></ul><gcds-text margin-bottom="0"><strong>Who is eligible</strong></gcds-text><ul><li>${escapeText(p.eligibility)}</li></ul><gcds-text margin-bottom="0"><strong>Why it’s a top match</strong></gcds-text><ul><li>${escapeText(p.reason)}</li></ul><gcds-text margin-bottom="0"><strong>Deadline to apply</strong><br>${escapeText(p.deadline)}</gcds-text></div></gcds-details><gcds-text margin-bottom="0"><gcds-link href="${p.url}">View program website</gcds-link></gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted">Example date: 2026-08-23 | Program provider: ${p.source}</gcds-text></div>`).join('') || '<gcds-text margin-bottom="0">No sample programs match this filter.</gcds-text>'}`;
+    }
+    function funding() {
+      if (state.page === 'funding-chat') {
+        const messages = state.messages.map((message, index) => message.role === 'user'
+          ? bubble(message.content)
+          : `<div class="response"><span class="visually-hidden">Assistant: </span><gcds-text margin-bottom="0" class="chat-message">${escapeText(message.content)}</gcds-text>${state.fundingSample && index === 1 ? `<hr><gcds-text margin-bottom="0" size="small" class="small">Source<br><gcds-link href="${programs[0].url}">BDC financing</gcds-link></gcds-text>` : ''}${feedback(`message-${index}`, state.fundingSample && index === 1)}</div>`).join('');
+        const error = state.error ? `<div class="chat-error" role="alert"><gcds-text margin-bottom="0">${escapeText(state.error)}</gcds-text> ${state.messages.at(-1)?.role === 'user' ? button('Retry','retry-chat') : ''}</div>` : '';
+        const suggestions = state.fundingSample ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['How do I apply?'])}</div>` : '';
+        return `<div class="split"><section class="split-chat" aria-label="Conversation"><div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}${error}</div>${composer(true, suggestions)}</section><section class="funding-results" aria-label="${state.fundingStep ? 'Line up funding' : 'Funding opportunities'}"><div class="page">${fundingContent(state.fundingStep)}</div></section></div>`;
+      }
+      return `<div class="page">${fundingContent(state.page === 'funding-step')}</div><div class="fixed-compose"><div class="fixed-compose-inner"><div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Build a roadmap for my business','Which program should I apply to first?'])}</div>${composer()}${disclaimer}</div></div>`;
+    }
+    let composerResizeObserver;
+    function scrollChatToEnd() {
+      const chat = app.querySelector('.chat');
+      if (!chat) return;
+      const composer = app.querySelector('.fixed-compose');
+      const bottom = chat.getBoundingClientRect().bottom + window.scrollY;
+      window.scrollTo(0, Math.max(0, bottom + (composer?.offsetHeight || 0) - window.innerHeight));
+    }
+    function render() {
+      if (composerResizeObserver) composerResizeObserver.disconnect();
+      renderNav();
+      app.classList.toggle('chat-workspace', ['live-chat','hiring','address','address-confirm','address-done','application'].includes(state.page));
+      app.classList.toggle('docked-workspace', ['roadmaps','applications','messages','message','overview','funding','funding-step'].includes(state.page));
+      app.classList.toggle('split-workspace', state.page === 'funding-chat');
+      app.classList.toggle('home-question', state.page === 'home' && state.tab === 'question');
+      app.innerHTML = state.page === 'home' ? home() : ['live-chat','hiring'].includes(state.page) ? liveChat() : ['address','address-confirm','address-done','application'].includes(state.page) ? chatPage() : state.page === 'roadmaps' ? roadmaps() : state.page === 'applications' ? applications() : state.page === 'messages' ? messagesPage() : state.page === 'message' ? messagePage() : state.page === 'create-roadmap' ? createRoadmap() : state.page === 'overview' ? overview() : ['funding','funding-step','funding-chat'].includes(state.page) ? funding() : `<div class="page"><gcds-heading tag="h1">Business profile</gcds-heading>${button('New conversation','home')}</div>`;
+      const fixedComposer = app.querySelector('.fixed-compose');
+      const updateComposerHeight = () => document.documentElement.style.setProperty('--composer-height', `${fixedComposer ? fixedComposer.offsetHeight : 0}px`);
+      updateComposerHeight();
+      if (fixedComposer) {
+        composerResizeObserver = new ResizeObserver(updateComposerHeight);
+        composerResizeObserver.observe(fixedComposer);
+      }
+    }
+    function resetConversation() {
+      state.requestId++;
+      if (state.controller) state.controller.abort();
+      state.controller = null;
+      state.busy = false;
+      state.error = '';
+      state.messages = [];
+      state.feedback = {};
+      state.sampleConversation = false;
+      state.fundingSample = false;
+      state.fundingStep = false;
+    }
+    function scrollAddressChatToEnd() {
+      const chat = app.querySelector('.chat');
+      scrollChatToEnd();
+      const controls = [...chat.querySelectorAll('gcds-button')];
+      Promise.all(controls.map(control => customElements.whenDefined(control.localName).then(() => control.componentOnReady()))).then(() => {
+        requestAnimationFrame(() => {
+          if (app.querySelector('.chat') === chat) scrollChatToEnd();
+        });
+      });
+    }
+    async function sendConversation() {
+      if (state.busy) return;
+      const requestId = ++state.requestId;
+      state.controller = new AbortController();
+      state.busy = true;
+      state.error = '';
+      if (state.page !== 'funding-chat') state.page = 'live-chat';
+      render();
+      scrollChatToEnd();
+      try {
+        if (location.protocol === 'file:') throw new Error('Open this page through the local server at http://localhost:8765/ instead of opening the HTML file directly.');
+        const history = state.messages.slice(-20);
+        while (history.length > 1 && new TextEncoder().encode(JSON.stringify({ messages: history })).length > 60000) history.shift();
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history }),
+          signal: state.controller.signal
+        });
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+          throw new Error('The chat server is unavailable or returned an invalid response. Start the local server using RUN.txt.');
+        }
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || `The server returned an error (${response.status}).`);
+        if (typeof result.reply !== 'string' || !result.reply.trim()) throw new Error('The server returned an empty response.');
+        if (requestId === state.requestId) state.messages.push({ role: 'assistant', content: result.reply });
+      } catch (error) {
+        if (requestId === state.requestId && error.name !== 'AbortError') {
+          state.error = error instanceof TypeError ? 'Cannot reach the local server. Start it using the instructions in RUN.txt.' : error instanceof Error ? error.message : 'The assistant could not be reached.';
+        }
+      } finally {
+        if (requestId === state.requestId) {
+          state.busy = false;
+          state.controller = null;
+          render();
+          scrollChatToEnd();
+        }
+      }
+    }
+    function ask(question) {
+      if (state.busy || !question.trim()) return;
+      const startingFunding = state.page === 'funding' || state.page === 'funding-step';
+      if (startingFunding) {
+        const fundingStep = state.page === 'funding-step';
+        resetConversation();
+        state.fundingStep = fundingStep;
+        state.page = 'funding-chat';
+      }
+      if (question.length > 4000) {
+        state.error = 'Messages must be 4000 characters or fewer.';
+        state.page = ['funding', 'funding-chat'].includes(state.page) ? 'funding-chat' : 'live-chat';
+        render();
+        return;
+      }
+      if (state.page === 'home' && question.trim().toLowerCase() === 'update my mailing address') {
+        state.page = 'address';
+        state.activeSidebar = state.signed ? 'conversation:address' : 'nav:home';
+        state.addressNotice = '';
+        render();
+        return;
+      }
+      if (state.page === 'home' && question.trim().toLowerCase() === 'check my nuans application status') {
+        state.page = 'application';
+        state.feedback = {};
+        render();
+        return;
+      }
+      if (['address', 'address-confirm', 'address-done'].includes(state.page)) {
+        const message = question.trim();
+        const address = message.replace(/^(?:please\s+)?(?:update|change)\s+(?:my\s+)?(?:mailing\s+)?address\s+to\s+/i, '').trim();
+        if (!address) {
+          state.addressNotice = 'Enter a sample address to continue.';
+          render();
+          return;
+        }
+        state.addressMessage = message;
+        state.addressDraft = address;
+        state.addressNotice = '';
+        state.page = 'address-confirm';
+        render();
+        scrollAddressChatToEnd();
+        return;
+      }
+      if (state.page === 'funding-chat') {
+        if (startingFunding && question.trim().toLowerCase() === 'which program should i apply to first?') {
+          state.fundingSample = true;
+          state.messages = [
+            { role: 'user', content: question.trim() },
+            { role: 'assistant', content: 'The BDC Financing for Tech Companies is your top match.' }
+          ];
+          render();
+          return;
+        }
+        state.messages.push({ role: 'user', content: question.trim() });
+        sendConversation();
+        return;
+      }
+      state.messages.push({ role: 'user', content: question.trim() });
+      sendConversation();
+    }
+    document.addEventListener('click', event => {
+      const target = event.target.closest('[data-action], [data-query], [data-filter]');
+      if (!target) return;
+      const fromMobileMenu = !!target.closest('#mobile-navigation');
+      const fromMainNav = !!target.closest('.nav, .mobile-main-link');
+      if (fromMobileMenu) mobileNav.shadowRoot.querySelector('gcds-nav-group').open = false;
+      if (target.matches('gcds-nav-link[data-action]')) event.preventDefault();
+      if (target.dataset.query) { ask(target.dataset.query); return; }
+      if (target.dataset.filter) { state.filter = target.dataset.filter; render(); document.querySelector(`[data-filter="${state.filter}"]`).focus(); return; }
+      const action = target.dataset.action;
+      if (action === 'feedback-yes' || action === 'feedback-no') {
+        const id = target.closest('[data-feedback-id]').dataset.feedbackId;
+        const scroll = window.scrollY;
+        state.feedback[id] = action;
+        render();
+        window.scrollTo(0, scroll);
+        app.querySelector(`[data-feedback-id="${id}"] [data-action="${action}"]`)?.focus({ preventScroll: true });
+        return;
+      }
+      if (action === 'retry-chat') { sendConversation(); return; }
+      if (action === 'address-example') { ask('Please update my mailing address to 120 Bank Street, Suite 400, Ottawa, ON K1P 5N2.'); return; }
+      if (action === 'address-cancel' || action === 'address-undo') {
+        state.addressMessage = '';
+        state.addressDraft = '';
+        state.addressNotice = action === 'address-cancel' ? 'Sample change cancelled.' : 'Sample change undone.';
+        state.page = 'address';
+        render();
+        return;
+      }
+      if (action === 'address-done') {
+        state.page = 'address-done';
+        render();
+        scrollAddressChatToEnd();
+        return;
+      }
+      if ((fromMainNav && action === 'home') || (state.sampleConversation && (fromMainNav || target.closest('.conversations')) && action !== 'hiring') || (state.page === 'funding-chat' && (fromMainNav || target.closest('.conversations') || (target.closest('.funding-results') && ['overview', 'sign-in'].includes(action))))) resetConversation();
+      if (fromMainNav) state.activeSidebar = `nav:${action}`;
+      else if (target.closest('.conversations')) state.activeSidebar = `conversation:${action}`;
+      else if (action === 'applications' && state.signed) state.activeSidebar = 'nav:applications';
+      if (action === 'hiring') {
+        resetConversation();
+        state.messages = hiringMessages.map(message => ({ ...message }));
+        state.sampleConversation = true;
+      }
+      if (action === 'address') state.addressNotice = '';
+      if (action === 'sign-in') { state.signed = true; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; }
+      else if (action === 'question-tab') { state.page = 'home'; state.tab = 'question'; }
+      else if (action === 'roadmap-tab') { state.page = state.signed ? 'create-roadmap' : 'home'; state.tab = 'roadmap'; }
+      else if (action === 'print') { window.print(); return; }
+      else if (action.startsWith('message-')) {
+        const message = inbox.find(m => `message-${m.id}` === action);
+        if (message) { message.unread = false; state.messageId = message.id; }
+        state.page = 'message';
+        state.activeSidebar = 'nav:messages';
+      }
+      else { state.page = action; state.feedback = {}; }
+      render();
+      if (action.endsWith('-tab')) document.querySelector(`[data-action="${action}"]`)?.focus();
+      else if (fromMobileMenu) app.focus({ preventScroll: true });
+      else window.scrollTo(0,0);
+    });
+    document.addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.target;
+      if (form.dataset.form === 'question') ask(String(new FormData(form).get('question') || ''));
+      else if (form.dataset.form === 'roadmap') { state.page = 'overview'; render(); window.scrollTo(0,0); }
+    });
+    document.addEventListener('gcdsInput', event => {
+      if (event.target.matches('gcds-input[name="question"]')) {
+        const form = event.target.closest('form');
+        form.querySelector('.composer-placeholder').hidden = event.detail.length > 0;
+        form.querySelector('gcds-button[type="submit"]').disabled = !event.detail.trim();
+      }
+    });
+    auth.addEventListener('click', () => { resetConversation(); state.signed = !state.signed; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; render(); });
+    profile.addEventListener('click', () => {
+      for (const [name, value] of Object.entries(preferences)) settingsDialog.querySelector(`gcds-select[name="${name}"]`).value = value;
+      settingsDialog.showModal();
+    });
+    mobileNav.addEventListener('click', event => {
+      if (event.target.closest('#mobile-profile')) profile.click();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || settingsDialog.open) return;
+      const menu = mobileNav.shadowRoot?.querySelector('gcds-nav-group');
+      if (menu?.open) {
+        menu.open = false;
+        menu.shadowRoot?.querySelector('button')?.focus();
+      }
+    });
+    matchMedia('(max-width: 767px)').addEventListener('change', event => {
+      if (!event.matches) {
+        const menu = mobileNav.shadowRoot?.querySelector('gcds-nav-group');
+        if (menu) menu.open = false;
+      }
+    });
+    document.querySelector('#save-settings').addEventListener('click', () => {
+      for (const name of Object.keys(preferences)) preferences[name] = settingsDialog.querySelector(`gcds-select[name="${name}"]`).value;
+      settingsDialog.close();
+    });
+    document.querySelector('#cancel-settings').addEventListener('click', () => settingsDialog.close());
+    document.querySelector('#toggle-nav').addEventListener('click', () => { state.navOpen = !state.navOpen; renderNav(); });
+    render();
+    const updateSidebarHeight = () => {
+      const top = Math.max(0, document.querySelector('.layout').getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--sidebar-height', `${window.innerHeight - top}px`);
+    };
+    window.addEventListener('scroll', updateSidebarHeight, { passive: true });
+    window.addEventListener('resize', updateSidebarHeight);
+    new ResizeObserver(updateSidebarHeight).observe(document.querySelector('header'));
+    updateSidebarHeight();
+    let gcdsReady = false;
+    const checkGcds = () => { document.querySelector('#gcds-error').hidden = gcdsReady && !!document.querySelector('#gcds-styles').sheet; };
+    const gcdsTimeout = setTimeout(checkGcds, 10000);
+    Promise.all(['gcds-button', 'gcds-heading', 'gcds-text', 'gcds-input', 'gcds-select', 'gcds-signature', 'gcds-lang-toggle', 'gcds-details', 'gcds-link', 'gcds-checkboxes', 'gcds-side-nav', 'gcds-nav-group', 'gcds-nav-link'].map(name => customElements.whenDefined(name))).then(() => {
+      gcdsReady = true;
+      clearTimeout(gcdsTimeout);
+      if (document.readyState === 'complete') checkGcds();
+      else window.addEventListener('load', checkGcds, { once: true });
+    });
+  </script>
+</body>
+</html>
