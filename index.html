@@ -105,6 +105,11 @@
     gcds-text.chat-message { margin: 0; }
     gcds-text.bubble { margin: 0 0 var(--gcds-spacing-650) auto; }
     .chat-status { color: #595959; }
+    .thinking-dots span { animation: thinking-dot 1.4s infinite both; }
+    .thinking-dots span:nth-child(2) { animation-delay: .2s; }
+    .thinking-dots span:nth-child(3) { animation-delay: .4s; }
+    @keyframes thinking-dot { 0%, 80%, 100% { opacity: 0; } 40% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .thinking-dots span { animation: none; } }
     .chat-error { border-left: 4px solid #b3192e; padding: var(--gcds-spacing-150) var(--gcds-spacing-200); background: #fff1f2; }
     .response { margin-bottom: var(--gcds-spacing-400); }
     .feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gcds-spacing-150); font-size: 18px; color: #595959; margin: var(--gcds-spacing-300) 0 var(--gcds-spacing-600); }
@@ -287,17 +292,41 @@
       return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','Find funding to expand','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
     }
     const bubble = text => `<gcds-text margin-bottom="0" character-limit="false" class="bubble chat-message">${escapeText(text)}</gcds-text>`;
+    const thinking = '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Thinking<span class="thinking-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></gcds-text>';
+    function respondAfterDelay(apply) {
+      const requestId = ++state.requestId;
+      const page = state.page;
+      state.busy = true;
+      render();
+      scrollChatToEnd();
+      state.pendingReply = setTimeout(() => {
+        state.pendingReply = null;
+        if (requestId !== state.requestId || state.page !== page) return;
+        state.busy = false;
+        apply();
+        render();
+        scrollChatToEnd();
+      }, 1200);
+    }
+    function cancelPendingReply() {
+      if (!state.pendingReply) return;
+      clearTimeout(state.pendingReply);
+      state.pendingReply = null;
+      state.requestId++;
+      state.busy = false;
+    }
     function chatPage() {
       let html = '';
       if (state.page === 'address' || state.page === 'address-confirm' || state.page === 'address-done') {
-        html = bubble('Update my mailing address') + `<gcds-text margin-bottom="0" class="response">Your current sample mailing address is 45 Elgin Street, Ottawa, ON K1P 5K6. What would you like to update it to?</gcds-text>${feedback('address-initial', true)}${state.addressNotice ? `<gcds-text margin-bottom="0" class="notice" role="status">${escapeText(state.addressNotice)}</gcds-text>` : ''}`;
+        html = bubble('Update my mailing address') + (state.busy && state.page === 'address' ? thinking : `<gcds-text margin-bottom="0" class="response">Your current sample mailing address is 45 Elgin Street, Ottawa, ON K1P 5K6. What would you like to update it to?</gcds-text>${feedback('address-initial', true)}${state.addressNotice ? `<gcds-text margin-bottom="0" class="notice" role="status">${escapeText(state.addressNotice)}</gcds-text>` : ''}`);
         if (state.page !== 'address') html += bubble(state.addressMessage);
-        if (state.page === 'address-confirm') html += `<gcds-text margin-bottom="0">For this prototype, please confirm the sample change below.</gcds-text><div class="card"><strong>Update mailing address</strong><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted"><strong>Current</strong> 45 Elgin Street, Ottawa, ON K1P 5K6</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted chat-message"><strong>New</strong> ${escapeText(state.addressDraft)}</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted">This is a demonstration; no account information will be changed.</gcds-text><div class="actions">${button('Confirm change','address-done','btn')} ${button('Cancel','address-cancel')}</div></div>${feedback('address-confirm')}`;
-        if (state.page === 'address-done') html += `<div class="success"><gcds-heading tag="h2" margin-top="0" margin-bottom="0">Sample mailing address updated</gcds-heading><gcds-text margin-bottom="0" class="chat-message">The sample profile now shows ${escapeText(state.addressDraft)}</gcds-text></div><div class="action-line">${button('View business profile','profile','link')} &nbsp; ${button('Undo this change','address-undo','link')}</div>${feedback('address-done', true)}`;
+        if (state.busy && state.page !== 'address') html += thinking;
+        else if (state.page === 'address-confirm') html += `<gcds-text margin-bottom="0">For this prototype, please confirm the sample change below.</gcds-text><div class="card"><strong>Update mailing address</strong><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted"><strong>Current</strong> 45 Elgin Street, Ottawa, ON K1P 5K6</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted chat-message"><strong>New</strong> ${escapeText(state.addressDraft)}</gcds-text><gcds-text margin-bottom="0" text-role="secondary" size="small" class="muted">This is a demonstration; no account information will be changed.</gcds-text><div class="actions">${button('Confirm change','address-done','btn')} ${button('Cancel','address-cancel')}</div></div>${feedback('address-confirm')}`;
+        else if (state.page === 'address-done') html += `<div class="success"><gcds-heading tag="h2" margin-top="0" margin-bottom="0">Sample mailing address updated</gcds-heading><gcds-text margin-bottom="0" class="chat-message">The sample profile now shows ${escapeText(state.addressDraft)}</gcds-text></div><div class="action-line">${button('View business profile','profile','link')} &nbsp; ${button('Undo this change','address-undo','link')}</div>${feedback('address-done', true)}`;
       } else if (state.page === 'application') {
-        html = bubble('Check my Nuans application status') + `<gcds-text margin-bottom="0">Here is the latest update on your Nuans application.</gcds-text><div class="card"><div class="actions"><strong>Nuans application</strong><span style="flex:1"></span><span class="tag status">Under review</span></div><gcds-text margin-bottom="0" size="small" class="small"><strong>Submitted</strong> September 12, 2026</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Application number</strong> CX-2026-04811</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Next step</strong> An officer is reviewing your application. You will receive the result by email.</gcds-text><div class="action-line">${button('View in Applications','applications','link')}</div></div><gcds-text margin-bottom="0">Want me to notify you if the status changes?</gcds-text>${feedback('application', true)}`;
+        html = bubble('Check my Nuans application status') + (state.busy ? thinking : `<gcds-text margin-bottom="0">Here is the latest update on your Nuans application.</gcds-text><div class="card"><div class="actions"><strong>Nuans application</strong><span style="flex:1"></span><span class="tag status">Under review</span></div><gcds-text margin-bottom="0" size="small" class="small"><strong>Submitted</strong> September 12, 2026</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Application number</strong> CX-2026-04811</gcds-text><gcds-text margin-bottom="0" size="small" class="small"><strong>Next step</strong> An officer is reviewing your application. You will receive the result by email.</gcds-text><div class="action-line">${button('View in Applications','applications','link')}</div></div><gcds-text margin-bottom="0">Want me to notify you if the status changes?</gcds-text>        ${feedback('application', true)}`);
       }
-      const suggestions = state.page === 'application' ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Yes, notify me.','How will the officer contact me?'])}</div>` : state.page === 'address' ? `<div class="suggestions"><strong>Try an example</strong><div class="chips"><button type="button" class="chip" data-action="address-example">Use the sample address</button></div></div>` : '';
+              const suggestions = state.busy ? '' : state.page === 'application' ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Yes, notify me.','How will the officer contact me?'])}</div>` : state.page === 'address' ? `<div class="suggestions"><strong>Try an example</strong><div class="chips"><button type="button" class="chip" data-action="address-example">Use the sample address</button></div></div>` : '';
       return `<div class="chat">${html}</div>${composer(true, suggestions)}`;
     }
     const hiringMessages = [
@@ -335,7 +364,7 @@
         ? bubble(message.content)
         : `<div class="response"><span class="visually-hidden">Assistant: </span><gcds-text margin-bottom="0" class="chat-message">${escapeText(message.content)}</gcds-text>${feedback(`message-${index}`)}</div>`).join('');
       const error = state.error ? `<div class="chat-error" role="alert"><gcds-text margin-bottom="0">${escapeText(state.error)}</gcds-text> ${state.messages.at(-1)?.role === 'user' ? button('Retry','retry-chat') : ''}</div>` : '';
-      return `<div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}      ${error}</div>${composer(true, incorporateSuggestions())}`;
+      return `<div class="chat" aria-live="polite">${messages}${state.busy ? thinking : ''}      ${error}</div>${composer(true, incorporateSuggestions())}`;
     }
     function roadmaps() {
       return `<div class="page compact"><gcds-heading tag="h1">Roadmaps</gcds-heading><gcds-text margin-bottom="0">Roadmaps outline a detailed step by step guide to achieve your business goals.</gcds-text><div class="action-line">${button('Create new roadmap','create-roadmap','btn green')}</div><div class="card row"><div><strong>Expanding into Quebec</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 1 of 4 steps<br>Last updated today</gcds-text></div>${button('Open','overview')}</div><div class="card row"><div><strong>Incorporating my business</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 0 of 6 steps<br>Last updated on July 22nd, 2026</gcds-text></div>${button('Open','overview')}</div></div>${composer(true)}`;
@@ -377,7 +406,7 @@
           : `<div class="response"><span class="visually-hidden">Assistant: </span><gcds-text margin-bottom="0" class="chat-message">${escapeText(message.content)}</gcds-text>${state.fundingSample && index === 1 ? `<hr><gcds-text margin-bottom="0" size="small" class="small">Source<br><gcds-link href="${programs[0].url}">BDC financing</gcds-link></gcds-text>` : ''}${feedback(`message-${index}`, state.fundingSample && index === 1)}</div>`).join('');
         const error = state.error ? `<div class="chat-error" role="alert"><gcds-text margin-bottom="0">${escapeText(state.error)}</gcds-text> ${state.messages.at(-1)?.role === 'user' ? button('Retry','retry-chat') : ''}</div>` : '';
         const suggestions = state.fundingSample ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['How do I apply?'])}</div>` : '';
-        return `<div class="split"><section class="split-chat" aria-label="Conversation"><div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}${error}</div>${composer(true, suggestions)}</section><section class="funding-results" aria-label="${state.fundingStep ? 'Line up funding' : 'Funding opportunities'}"><div class="page">${fundingContent(state.fundingStep)}</div></section></div>`;
+        return `<div class="split"><section class="split-chat" aria-label="Conversation"><div class="chat" aria-live="polite">${messages}${state.busy ? thinking : ''}${error}</div>${composer(true, suggestions)}</section><section class="funding-results" aria-label="${state.fundingStep ? 'Line up funding' : 'Funding opportunities'}"><div class="page">${fundingContent(state.fundingStep)}</div></section></div>`;
       }
       return `<div class="page">${fundingContent(state.page === 'funding-step')}</div><div class="fixed-compose"><div class="fixed-compose-inner"><div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Build a roadmap for my business','Which program should I apply to first?'])}</div>${composer()}${disclaimer}</div></div>`;
     }
@@ -502,30 +531,20 @@
         if (state.page === 'home') resetConversation();
         state.page = 'live-chat';
         state.messages.push({ role: 'user', content: scripted });
-        state.busy = true;
-        const requestId = ++state.requestId;
-        render();
-        scrollChatToEnd();
-        setTimeout(() => {
-          if (requestId !== state.requestId) return;
-          state.busy = false;
-          state.messages.push({ role: 'assistant', content: incorporateAnswers[scripted] });
-          render();
-          scrollChatToEnd();
-        }, 800);
+        respondAfterDelay(() => state.messages.push({ role: 'assistant', content: incorporateAnswers[scripted] }));
         return;
       }
       if (state.page === 'home' && question.trim().toLowerCase() === 'update my mailing address') {
         state.page = 'address';
         state.activeSidebar = state.signed ? 'conversation:address' : 'nav:home';
         state.addressNotice = '';
-        render();
+        respondAfterDelay(() => {});
         return;
       }
       if (state.page === 'home' && question.trim().toLowerCase() === 'check my nuans application status') {
         state.page = 'application';
         state.feedback = {};
-        render();
+        respondAfterDelay(() => {});
         return;
       }
       if (['address', 'address-confirm', 'address-done'].includes(state.page)) {
@@ -540,18 +559,14 @@
         state.addressDraft = address;
         state.addressNotice = '';
         state.page = 'address-confirm';
-        render();
-        scrollAddressChatToEnd();
+        respondAfterDelay(scrollAddressChatToEnd);
         return;
       }
       if (state.page === 'funding-chat') {
         if (startingFunding && question.trim().toLowerCase() === 'which program should i apply to first?') {
           state.fundingSample = true;
-          state.messages = [
-            { role: 'user', content: question.trim() },
-            { role: 'assistant', content: 'The BDC Financing for Tech Companies is your top match.' }
-          ];
-          render();
+          state.messages = [{ role: 'user', content: question.trim() }];
+          respondAfterDelay(() => state.messages.push({ role: 'assistant', content: 'The BDC Financing for Tech Companies is your top match.' }));
           return;
         }
         state.messages.push({ role: 'user', content: question.trim() });
@@ -582,6 +597,7 @@
       }
       if (action === 'retry-chat') { sendConversation(); return; }
       if (action === 'address-example') { ask('Please update my mailing address to 120 Bank Street, Suite 400, Ottawa, ON K1P 5N2.'); return; }
+      cancelPendingReply();
       if (action === 'address-cancel' || action === 'address-undo') {
         state.addressMessage = '';
         state.addressDraft = '';
@@ -592,8 +608,7 @@
       }
       if (action === 'address-done') {
         state.page = 'address-done';
-        render();
-        scrollAddressChatToEnd();
+        respondAfterDelay(scrollAddressChatToEnd);
         return;
       }
       if ((fromMainNav && action === 'home') || (state.sampleConversation && (fromMainNav || target.closest('.conversations')) && action !== 'hiring') || (state.page === 'funding-chat' && (fromMainNav || target.closest('.conversations') || (target.closest('.funding-results') && ['overview', 'sign-in'].includes(action))))) resetConversation();
