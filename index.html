@@ -284,7 +284,7 @@
       });
     }
     function home() {
-      return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(['Check my Nuans application status','Update my mailing address', ...(state.signed ? ['Find funding to expand','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
+      return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','Find funding to expand','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
     }
     const bubble = text => `<gcds-text margin-bottom="0" character-limit="false" class="bubble chat-message">${escapeText(text)}</gcds-text>`;
     function chatPage() {
@@ -316,12 +316,26 @@
       { role: 'user', content: 'Can you summarize the next steps?' },
       { role: 'assistant', content: '1. Define the role, working arrangements and budget.\n2. Write an inclusive job posting and choose consistent selection criteria.\n3. Interview candidates and prepare an offer.\n4. Check applicable employment and payroll requirements.\n5. Set up equipment, access and an onboarding plan.' }
     ];
+    const incorporateQuestion = 'Should I incorporate or stay a sole proprietor in Ontario?';
+    const incorporateAnswers = {
+      [incorporateQuestion]: 'It depends on your income, your risk and your plans for growth.\n\nSole proprietorship\n• Simple and inexpensive to start. If you operate under a name other than your own, register the business name with the Ontario Business Registry.\n• Business income is taxed at your personal tax rates.\n• You are personally responsible for the business’s debts and legal obligations.\n\nCorporation\n• A separate legal entity, which generally limits your personal liability.\n• Eligible active business income may qualify for the small business deduction, which lowers the tax rate on the first $500,000.\n• More paperwork and cost, such as incorporation fees, annual returns, a separate tax return and corporate records.\n\nMany owners start as a sole proprietor and incorporate when profits grow beyond what they need to live on, or when their liability risk increases. An accountant or lawyer can help you decide based on your situation.',
+      'What does it cost to incorporate?': 'Filing fees depend on where you incorporate:\n• Ontario, through the Ontario Business Registry: $300 online.\n• Federal, through Corporations Canada: $200 online, plus a separate registration in each province where you operate, including Ontario.\n\nIf you choose a named corporation instead of a numbered one, you will also need a Nuans name search report, which has its own fee.\n\nPlan for ongoing costs too, such as annual returns, a corporate tax return and accounting fees. Fees can change, so check the official fee pages before you file.',
+      'Should I incorporate federally or in Ontario?': 'If you plan to operate only in Ontario, provincial incorporation is usually simpler and protects your business name in Ontario.\n\nFederal incorporation protects your name across Canada and gives you the right to operate in every province. You still need to register in each province where you do business, including Ontario, which adds some paperwork.\n\nIf you expect to expand beyond Ontario, federal incorporation is often worth considering.',
+      'How are taxes different?': 'As a sole proprietor, you report business income on your personal income tax return (T1) using form T2125. It is taxed at your personal rates, which rise as your income increases.\n\nA corporation files its own return (T2). Eligible active business income may qualify for the small business deduction, which brings the combined federal and Ontario rate to about 12.2% on the first $500,000.\n\nYou then pay personal tax on money you take out of the corporation as salary or dividends. An accountant can help you plan the right mix.',
+      'How do I incorporate in Ontario?': '1. Choose a name, or use a numbered corporation.\n2. If you choose a name, get an Ontario-biased Nuans name search report.\n3. File articles of incorporation through the Ontario Business Registry.\n4. Register for a business number and the tax accounts you need with the Canada Revenue Agency.\n5. Set up your corporate records, such as bylaws, a minute book and a register of directors and shareholders.\n\nWould you like me to build a roadmap for these steps?'
+    };
+    function incorporateSuggestions() {
+      if (state.busy || state.messages[0]?.content !== incorporateQuestion) return '';
+      const asked = state.messages.filter(m => m.role === 'user').map(m => m.content);
+      const next = Object.keys(incorporateAnswers).filter(q => !asked.includes(q)).slice(0, 3);
+      return next.length ? `<div class="suggestions" role="group" aria-label="Suggested questions">${chips(next)}</div>` : '';
+    }
     function liveChat() {
       const messages = state.messages.map((message, index) => message.role === 'user'
         ? bubble(message.content)
         : `<div class="response"><span class="visually-hidden">Assistant: </span><gcds-text margin-bottom="0" class="chat-message">${escapeText(message.content)}</gcds-text>${feedback(`message-${index}`)}</div>`).join('');
       const error = state.error ? `<div class="chat-error" role="alert"><gcds-text margin-bottom="0">${escapeText(state.error)}</gcds-text> ${state.messages.at(-1)?.role === 'user' ? button('Retry','retry-chat') : ''}</div>` : '';
-      return `<div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}${error}</div>${composer(true)}`;
+      return `<div class="chat" aria-live="polite">${messages}${state.busy ? '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Assistant is responding…</gcds-text>' : ''}      ${error}</div>${composer(true, incorporateSuggestions())}`;
     }
     function roadmaps() {
       return `<div class="page compact"><gcds-heading tag="h1">Roadmaps</gcds-heading><gcds-text margin-bottom="0">Roadmaps outline a detailed step by step guide to achieve your business goals.</gcds-text><div class="action-line">${button('Create new roadmap','create-roadmap','btn green')}</div><div class="card row"><div><strong>Expanding into Quebec</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 1 of 4 steps<br>Last updated today</gcds-text></div>${button('Open','overview')}</div><div class="card row"><div><strong>Incorporating my business</strong><gcds-text margin-bottom="0" size="small" text-role="secondary" class="muted">Completed 0 of 6 steps<br>Last updated on July 22nd, 2026</gcds-text></div>${button('Open','overview')}</div></div>${composer(true)}`;
@@ -371,17 +385,29 @@
     function scrollChatToEnd() {
       const chat = app.querySelector('.chat');
       if (!chat) return;
-      const composer = app.querySelector('.fixed-compose');
-      const bottom = chat.getBoundingClientRect().bottom + window.scrollY;
-      window.scrollTo(0, Math.max(0, bottom + (composer?.offsetHeight || 0) - window.innerHeight));
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      // Wait for GCDS components to render so the target position includes their final height.
+      const components = [...chat.querySelectorAll('*')].filter(el => el.localName.startsWith('gcds-'));
+      Promise.all(components.map(el => customElements.whenDefined(el.localName).then(() => el.componentOnReady?.()))).then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (app.querySelector('.chat') !== chat) return;
+          const composer = app.querySelector('.fixed-compose');
+          const bottom = chat.getBoundingClientRect().bottom + window.scrollY;
+          window.scrollTo({ top: Math.max(0, bottom + (composer?.offsetHeight || 0) - window.innerHeight), behavior });
+        }));
+      });
     }
     function render() {
+      const previousScroll = window.scrollY;
       if (composerResizeObserver) composerResizeObserver.disconnect();
       renderNav();
       app.classList.toggle('chat-workspace', ['live-chat','hiring','address','address-confirm','address-done','application'].includes(state.page));
       app.classList.toggle('docked-workspace', ['roadmaps','applications','messages','message','overview','funding','funding-step'].includes(state.page));
       app.classList.toggle('split-workspace', state.page === 'funding-chat');
       app.classList.toggle('home-question', state.page === 'home' && state.tab === 'question');
+      const samePage = render.lastPage === state.page;
+      render.lastPage = state.page;
+      app.style.minHeight = samePage ? `${app.offsetHeight}px` : '';
       app.innerHTML = state.page === 'home' ? home() : ['live-chat','hiring'].includes(state.page) ? liveChat() : ['address','address-confirm','address-done','application'].includes(state.page) ? chatPage() : state.page === 'roadmaps' ? roadmaps() : state.page === 'applications' ? applications() : state.page === 'messages' ? messagesPage() : state.page === 'message' ? messagePage() : state.page === 'create-roadmap' ? createRoadmap() : state.page === 'overview' ? overview() : ['funding','funding-step','funding-chat'].includes(state.page) ? funding() : `<div class="page"><gcds-heading tag="h1">Business profile</gcds-heading>${button('New conversation','home')}</div>`;
       const fixedComposer = app.querySelector('.fixed-compose');
       const updateComposerHeight = () => document.documentElement.style.setProperty('--composer-height', `${fixedComposer ? fixedComposer.offsetHeight : 0}px`);
@@ -390,6 +416,10 @@
         composerResizeObserver = new ResizeObserver(updateComposerHeight);
         composerResizeObserver.observe(fixedComposer);
       }
+      // Hold the old height and scroll position while GCDS components render, so chats animate from where they were.
+      if (samePage) window.scrollTo(0, previousScroll);
+      clearTimeout(render.releaseHeight);
+      render.releaseHeight = setTimeout(() => { app.style.minHeight = ''; }, 1000);
     }
     function resetConversation() {
       state.requestId++;
@@ -465,6 +495,24 @@
         state.error = 'Messages must be 4000 characters or fewer.';
         state.page = ['funding', 'funding-chat'].includes(state.page) ? 'funding-chat' : 'live-chat';
         render();
+        return;
+      }
+      const scripted = Object.keys(incorporateAnswers).find(q => q.toLowerCase() === question.trim().toLowerCase());
+      if (scripted && (state.page === 'home' ? scripted === incorporateQuestion : state.page === 'live-chat' && state.messages[0]?.content === incorporateQuestion)) {
+        if (state.page === 'home') resetConversation();
+        state.page = 'live-chat';
+        state.messages.push({ role: 'user', content: scripted });
+        state.busy = true;
+        const requestId = ++state.requestId;
+        render();
+        scrollChatToEnd();
+        setTimeout(() => {
+          if (requestId !== state.requestId) return;
+          state.busy = false;
+          state.messages.push({ role: 'assistant', content: incorporateAnswers[scripted] });
+          render();
+          scrollChatToEnd();
+        }, 800);
         return;
       }
       if (state.page === 'home' && question.trim().toLowerCase() === 'update my mailing address') {
