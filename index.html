@@ -114,7 +114,8 @@
     .response { margin-bottom: var(--gcds-spacing-400); }
     .feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gcds-spacing-150); font-size: 18px; color: #595959; margin: var(--gcds-spacing-300) 0 var(--gcds-spacing-600); }
     .feedback gcds-text, .chat-error gcds-text { margin: 0; }
-    .fixed-compose { position: sticky; z-index: 2; bottom: 0; margin-top: auto; padding: var(--gcds-spacing-100) var(--gcds-spacing-300); background: linear-gradient(transparent, white 15%); }
+    .fixed-compose { position: sticky; z-index: 2; bottom: 0; margin-top: auto; padding: var(--gcds-spacing-100) var(--gcds-spacing-300); background: white; }
+    .fixed-compose::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--gcds-spacing-300); background: linear-gradient(rgba(255, 255, 255, 0), white); pointer-events: none; }
     .fixed-compose-inner { max-width: 760px; margin: auto; }
     .fixed-compose .disclaimer { text-align: center; margin: var(--gcds-spacing-125) 0 0; }
     .page { width: min(1140px, calc(100% - 48px)); margin: var(--gcds-spacing-100) auto var(--gcds-spacing-300); }
