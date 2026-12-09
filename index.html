@@ -147,16 +147,10 @@
     .split { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 0; min-height: 0; }
     .split-workspace { padding-top: 0; }
     .split > section { position: relative; min-width: 0; min-height: 0; overflow-y: auto; }
-    /* Desktop app shell: header and sidebar stay put; only the content column (main + footer) scrolls. */
+    /* Desktop: header, main and footer scroll together with the page; the sidebar stays in view. */
     @media (min-width: 768px) {
-      body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
-      .layout { flex: 1 1 auto; min-height: 0; }
-      .sidebar { overflow-y: hidden; }
-      .sidebar-top { position: static; flex: 1 1 auto; min-height: 0; max-height: none; }
-      .sidebar > .profile { position: static; }
-      .content { overflow-y: auto; scroll-padding-bottom: var(--composer-height, 0px); }
-      .workspace { flex: 0 0 auto; min-height: 100%; }
-      .split-workspace { height: 100%; }
+      .workspace { flex: 0 0 auto; min-height: calc(100vh - 112px); }
+      .split-workspace { height: calc(100vh - 112px); }
     }
     .split-chat { display: flex; flex-direction: column; border-right: 1px solid #ddd; }
     .split-chat > .chat { width: calc(100% - 48px); margin: calc(32px + var(--gcds-spacing-100)) auto 0; }
