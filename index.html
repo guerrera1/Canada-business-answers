@@ -32,12 +32,12 @@
       .pill.active:hover:not(:focus-visible):not(:active) { background: var(--gcds-button-primary-hover-background); color: white; }
     }
     .small { font-size: 16px; }
-    .layout { --sidebar-width: 320px; display: flex; flex: 1; min-height: 0; }
+    .layout { --sidebar-width: 320px; display: flex; flex: 1 0 auto; min-height: calc(100vh - 112px); }
     .layout.nav-collapsed { --sidebar-width: 77px; }
     .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .mobile-menu { display: none; }
     .sidebar { align-self: stretch; overflow-x: clip; flex: 0 0 var(--sidebar-width); transition: flex-basis 250ms ease; background: #f7f8f9; border-right: 1px solid #d9dbde; padding: 0 var(--gcds-spacing-200); display: flex; flex-direction: column; font-size: 16px; }
-    .sidebar-top { position: sticky; top: 0; padding-top: var(--gcds-spacing-200); max-height: calc(100vh - 110px); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
+    .sidebar-top { position: sticky; top: 0; margin-inline: calc(-1 * var(--gcds-spacing-200)); padding: var(--gcds-spacing-200) var(--gcds-spacing-200) 0; max-height: calc(100vh - 110px); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
     .sidebar:has(.profile[hidden]) .sidebar-top { max-height: 100vh; }
     .sidebar > .profile { position: sticky; bottom: 0; background: #f7f8f9; padding-bottom: var(--gcds-spacing-200); }
     .toggle { align-self: flex-start; border: 0; background: none; padding: var(--gcds-spacing-125); text-align: left; }
@@ -66,7 +66,7 @@
     .settings-dialog { width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; padding: var(--gcds-spacing-300); border: 1px solid #999; border-radius: 5px; background: white; color: #333; }
     .settings-dialog::backdrop { background: rgba(0, 0, 0, .5); }
     .settings-dialog .actions { margin-top: var(--gcds-spacing-300); }
-    .workspace { flex: 1; min-width: 0; min-height: 0; position: relative; padding-bottom: var(--composer-height, 0px); }
+    .workspace { flex: 1; min-width: 0; min-height: 0; position: relative; padding-top: 32px; display: flex; flex-direction: column; }
     .center { width: min(760px, calc(100% - 48px)); margin: 225px auto 60px; }
     .workspace.home-question { display: flex; }
     .home-question > .center { margin: auto; padding-block: var(--gcds-spacing-200); }
@@ -114,7 +114,7 @@
     .response { margin-bottom: var(--gcds-spacing-400); }
     .feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gcds-spacing-150); font-size: 18px; color: #595959; margin: var(--gcds-spacing-300) 0 var(--gcds-spacing-600); }
     .feedback gcds-text, .chat-error gcds-text { margin: 0; }
-    .fixed-compose { position: fixed; z-index: 2; bottom: 0; left: var(--sidebar-width); right: 0; padding: var(--gcds-spacing-100) var(--gcds-spacing-300); background: linear-gradient(transparent, white 15%); transition: left 250ms ease; }
+    .fixed-compose { position: sticky; z-index: 2; bottom: 0; margin-top: auto; padding: var(--gcds-spacing-100) var(--gcds-spacing-300); background: linear-gradient(transparent, white 15%); }
     .fixed-compose-inner { max-width: 760px; margin: auto; }
     .fixed-compose .disclaimer { text-align: center; margin: var(--gcds-spacing-125) 0 0; }
     .page { width: min(1140px, calc(100% - 48px)); margin: var(--gcds-spacing-100) auto var(--gcds-spacing-300); }
@@ -142,24 +142,35 @@
     .message-header { border-bottom: 1px solid #ddd; padding-bottom: var(--gcds-spacing-200); margin-bottom: var(--gcds-spacing-300); }
     .message-body gcds-text { margin-bottom: var(--gcds-spacing-200); }
     .success { border-left: 7px solid #1c6b3f; padding: var(--gcds-spacing-150) var(--gcds-spacing-300); }
-    .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }
-    .split > section { min-width: 0; min-height: 0; }
+    .home-breadcrumbs { margin-inline: var(--gcds-spacing-300); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 0; min-height: 0; }
+    .split-workspace { padding-top: 0; }
+    .split > section { position: relative; min-width: 0; min-height: 0; overflow-y: auto; }
+    /* Desktop app shell: header and sidebar stay put; only the content column (main + footer) scrolls. */
+    @media (min-width: 768px) {
+      body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+      .layout { flex: 1 1 auto; min-height: 0; }
+      .sidebar { overflow-y: hidden; }
+      .sidebar-top { position: static; flex: 1 1 auto; min-height: 0; max-height: none; }
+      .sidebar > .profile { position: static; }
+      .content { overflow-y: auto; scroll-padding-bottom: var(--composer-height, 0px); }
+      .workspace { flex: 0 0 auto; min-height: 100%; }
+      .split-workspace { height: 100%; }
+    }
     .split-chat { display: flex; flex-direction: column; border-right: 1px solid #ddd; }
-    .split-chat > .chat { width: calc(100% - 48px); margin: var(--gcds-spacing-100) auto 0; }
-    .split-chat > .fixed-compose { right: calc((100% - var(--sidebar-width)) / 2); }
-    .split .page { width: calc(100% - 48px); margin: var(--gcds-spacing-100) auto var(--gcds-spacing-300); }
+    .split-chat > .chat { width: calc(100% - 48px); margin: calc(32px + var(--gcds-spacing-100)) auto 0; }
+    .split .page { width: calc(100% - 48px); margin: calc(32px + var(--gcds-spacing-100)) auto var(--gcds-spacing-300); }
     .split .filters { margin-top: var(--gcds-spacing-500); }
     .notice { padding: var(--gcds-spacing-150) var(--gcds-spacing-200); background: #eef5fb; border-left: 4px solid #1f497a; margin: var(--gcds-spacing-200) 0; }
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .sidebar, .fixed-compose { transition: none; }
+      .sidebar { transition: none; }
     }
     @media (max-width: 800px) {
       body { font-size: 18px; }
       .brand { height: 54px; }
       .layout.nav-collapsed { --sidebar-width: 77px; } .center { margin-top: 100px; }
-      .split { grid-template-columns: 1fr; } .split-chat { border-right: 0; border-bottom: 1px solid #ddd; }
-      .split-chat > .fixed-compose { right: 0; }
+      .split-workspace { height: auto; } .split { grid-template-columns: 1fr; flex: none; } .split > section { overflow-y: visible; } .split-chat { border-right: 0; border-bottom: 1px solid #ddd; }
     }
     @media (max-width: 767px) {
       .layout, .layout.nav-collapsed { --sidebar-width: 0px; }
@@ -167,7 +178,7 @@
       .mobile-menu { position: sticky; top: 0; z-index: 3; display: block; flex: none; padding: 0 var(--gcds-spacing-200) var(--gcds-spacing-100); background: white; --gcds-nav-group-mobile-height: 100dvh; --gcds-nav-group-mobile-border-radius: 0; }
       .mobile-menu .profile { margin-top: var(--gcds-spacing-200); }
       .mobile-menu .side-section { margin-top: var(--gcds-spacing-200); }
-      .center { margin-top: 60px; } .fixed-compose { left: 0; } .page, .chat { margin-top: 32px; }
+      .center { margin-top: 60px; } .page, .chat { margin-top: 32px; }
     }
   </style>
 </head>
@@ -190,6 +201,7 @@
     <div class="content">
       <gcds-side-nav class="mobile-menu" id="mobile-navigation" label="Main navigation"></gcds-side-nav>
       <main class="workspace" id="app" tabindex="-1"></main>
+      <gcds-footer display="compact"></gcds-footer>
     </div>
   </div>
   <dialog class="settings-dialog" id="profile-settings" aria-labelledby="settings-title" aria-describedby="settings-description">
@@ -289,7 +301,7 @@
       });
     }
     function home() {
-      return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','Find funding to expand','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
+      return `${state.signed ? '' : '<gcds-breadcrumbs class="home-breadcrumbs"></gcds-breadcrumbs>'}<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
     }
     const bubble = text => `<gcds-text margin-bottom="0" character-limit="false" class="bubble chat-message">${escapeText(text)}</gcds-text>`;
     const thinking = '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Thinking<span class="thinking-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></gcds-text>';
@@ -420,14 +432,26 @@
       Promise.all(components.map(el => customElements.whenDefined(el.localName).then(() => el.componentOnReady?.()))).then(() => {
         requestAnimationFrame(() => requestAnimationFrame(() => {
           if (app.querySelector('.chat') !== chat) return;
+          const pane = chat.closest('.split-chat');
+          if (pane && pane.scrollHeight > pane.clientHeight) { pane.scrollTo({ top: pane.scrollHeight, behavior }); return; }
           const composer = app.querySelector('.fixed-compose');
-          const bottom = chat.getBoundingClientRect().bottom + window.scrollY;
-          window.scrollTo({ top: Math.max(0, bottom + (composer?.offsetHeight || 0) - window.innerHeight), behavior });
+          const scroller = pageScroller();
+          const isDocument = scroller === document.scrollingElement;
+          const viewTop = isDocument ? 0 : scroller.getBoundingClientRect().top;
+          const viewHeight = isDocument ? window.innerHeight : scroller.clientHeight;
+          const bottom = chat.getBoundingClientRect().bottom - viewTop + scroller.scrollTop;
+          scroller.scrollTo({ top: Math.max(0, bottom + (composer?.offsetHeight || 0) - viewHeight), behavior });
         }));
       });
     }
+    // Desktop scrolls the content column; mobile scrolls the whole page.
+    function pageScroller() {
+      const content = document.querySelector('.content');
+      return getComputedStyle(content).overflowY === 'auto' ? content : document.scrollingElement;
+    }
+    function scrollPageTo(top) { pageScroller().scrollTo(0, top); }
     function render() {
-      const previousScroll = window.scrollY;
+      const previousScroll = pageScroller().scrollTop;
       if (composerResizeObserver) composerResizeObserver.disconnect();
       renderNav();
       app.classList.toggle('chat-workspace', ['live-chat','hiring','address','address-confirm','address-done','application'].includes(state.page));
@@ -435,6 +459,7 @@
       app.classList.toggle('split-workspace', state.page === 'funding-chat');
       app.classList.toggle('home-question', state.page === 'home' && state.tab === 'question');
       const samePage = render.lastPage === state.page;
+      const paneScroll = [...app.querySelectorAll('.split > section')].map(section => section.scrollTop);
       render.lastPage = state.page;
       app.style.minHeight = samePage ? `${app.offsetHeight}px` : '';
       app.innerHTML = state.page === 'home' ? home() : ['live-chat','hiring'].includes(state.page) ? liveChat() : ['address','address-confirm','address-done','application'].includes(state.page) ? chatPage() : state.page === 'roadmaps' ? roadmaps() : state.page === 'applications' ? applications() : state.page === 'messages' ? messagesPage() : state.page === 'message' ? messagePage() : state.page === 'create-roadmap' ? createRoadmap() : state.page === 'overview' ? overview() : ['funding','funding-step','funding-chat'].includes(state.page) ? funding() : `<div class="page"><gcds-heading tag="h1">Business profile</gcds-heading>${button('New conversation','home')}</div>`;
@@ -446,7 +471,18 @@
         composerResizeObserver.observe(fixedComposer);
       }
       // Hold the old height and scroll position while GCDS components render, so chats animate from where they were.
-      if (samePage) window.scrollTo(0, previousScroll);
+      if (samePage) {
+        scrollPageTo(previousScroll);
+        const restorePanes = () => app.querySelectorAll('.split > section').forEach((section, i) => { section.scrollTop = paneScroll[i] || 0; });
+        restorePanes();
+        if (paneScroll.some(Boolean)) {
+          const pending = [...app.querySelectorAll('*')].filter(el => el.tagName.startsWith('GCDS-') && el.componentOnReady).map(el => el.componentOnReady());
+          Promise.all(pending).then(() => requestAnimationFrame(() => {
+            if (render.lastPage !== state.page) return;
+            app.querySelectorAll('.split > section').forEach((section, i) => { if (section.scrollTop < (paneScroll[i] || 0)) section.scrollTop = paneScroll[i]; });
+          }));
+        }
+      }
       clearTimeout(render.releaseHeight);
       render.releaseHeight = setTimeout(() => { app.style.minHeight = ''; }, 1000);
     }
@@ -588,10 +624,10 @@
       const action = target.dataset.action;
       if (action === 'feedback-yes' || action === 'feedback-no') {
         const id = target.closest('[data-feedback-id]').dataset.feedbackId;
-        const scroll = window.scrollY;
+        const scroll = pageScroller().scrollTop;
         state.feedback[id] = action;
         render();
-        window.scrollTo(0, scroll);
+        scrollPageTo(scroll);
         app.querySelector(`[data-feedback-id="${id}"] [data-action="${action}"]`)?.focus({ preventScroll: true });
         return;
       }
@@ -635,13 +671,13 @@
       render();
       if (action.endsWith('-tab')) document.querySelector(`[data-action="${action}"]`)?.focus();
       else if (fromMobileMenu) app.focus({ preventScroll: true });
-      else window.scrollTo(0,0);
+      else scrollPageTo(0);
     });
     document.addEventListener('submit', event => {
       event.preventDefault();
       const form = event.target;
       if (form.dataset.form === 'question') ask(String(new FormData(form).get('question') || ''));
-      else if (form.dataset.form === 'roadmap') { state.page = 'overview'; render(); window.scrollTo(0,0); }
+      else if (form.dataset.form === 'roadmap') { state.page = 'overview'; render(); scrollPageTo(0); }
     });
     document.addEventListener('gcdsInput', event => {
       if (event.target.matches('gcds-input[name="question"]')) {
