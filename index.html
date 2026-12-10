@@ -143,7 +143,6 @@
     .message-header { border-bottom: 1px solid #ddd; padding-bottom: var(--gcds-spacing-200); margin-bottom: var(--gcds-spacing-300); }
     .message-body gcds-text { margin-bottom: var(--gcds-spacing-200); }
     .success { border-left: 7px solid #1c6b3f; padding: var(--gcds-spacing-150) var(--gcds-spacing-300); }
-    .home-breadcrumbs { margin-inline: var(--gcds-spacing-300); }
     .split { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 0; min-height: 0; }
     .split-workspace { padding-top: 0; }
     .split > section { position: relative; min-width: 0; min-height: 0; overflow-y: auto; }
@@ -296,7 +295,7 @@
       });
     }
     function home() {
-      return `${state.signed ? '' : '<gcds-breadcrumbs class="home-breadcrumbs"></gcds-breadcrumbs>'}<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
+      return `<div class="center ${state.tab === 'roadmap' ? 'roadmap-center' : ''}"><gcds-heading tag="h1" margin-bottom="100">${state.signed ? 'Good afternoon, John' : 'Good afternoon'}</gcds-heading><gcds-text margin-bottom="0" text-role="secondary" class="subtitle">${state.signed ? 'How can I help Dutton Ranch Inc. today?' : 'I assist businesses to achieve their goals. How can I help today?'}</gcds-text>${actionTabs(state.tab)}${state.tab === 'question' ? composer() + `<div class="suggestions" role="group" aria-label="Suggested questions">${chips([...(state.signed ? ['Check my Nuans application status','Update my mailing address','What permits do I need?'] : ['Should I incorporate or stay a sole proprietor in Ontario?'])])}</div>` : roadmapForm()}${disclaimer}</div>`;
     }
     const bubble = text => `<gcds-text margin-bottom="0" character-limit="false" class="bubble chat-message">${escapeText(text)}</gcds-text>`;
     const thinking = '<gcds-text margin-bottom="0" text-role="secondary" class="chat-status" role="status">Thinking<span class="thinking-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></gcds-text>';
