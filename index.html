@@ -25,7 +25,7 @@
     @media (hover: hover) {
       .chip:hover:not(:disabled):not(:focus-visible):not(:active), .pill:hover:not(:disabled):not(:focus-visible):not(:active) { background: var(--gcds-button-secondary-hover-background); }
       a:hover:not(:focus-visible), .link:hover:not(:focus-visible), .tab:hover:not(:focus-visible) { color: var(--gcds-link-hover); text-decoration-thickness: var(--gcds-link-hover-decoration-thickness); }
-      .toggle:hover:not(:focus-visible), .app-name:hover:not(:focus-visible), .profile:hover:not(:focus-visible) { background: var(--gcds-color-blue-100); }
+      .toggle:hover:not(:focus-visible), .profile:hover:not(:focus-visible) { background: var(--gcds-color-blue-100); }
       .pill.active:hover:not(:focus-visible):not(:active) { background: var(--gcds-button-primary-hover-background); color: white; }
     }
     .small { font-size: 16px; }
@@ -41,7 +41,9 @@
     .sidebar-head { display: flex; align-items: center; gap: var(--gcds-spacing-50); }
     .sidebar-head .toggle { flex: none; align-self: center; margin-inline-start: auto; }
     .nav-collapsed .sidebar-head .toggle { margin-inline-start: 0; padding-inline: var(--gcds-spacing-100) var(--gcds-spacing-50); }
-    .app-name { min-width: 0; border: 0; background: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: var(--gcds-side-nav-heading-color); font: var(--gcds-side-nav-heading-font); padding: var(--gcds-side-nav-heading-padding); padding-inline-start: var(--gcds-spacing-100); }
+    /* Matches the gcds-side-nav home link used on the Dashboard */
+    .app-name { min-width: 0; border: 0; border-inline: var(--gcds-nav-link-border-width) solid transparent; background: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: var(--gcds-nav-link-home-text); font: var(--gcds-nav-link-home-font); padding: var(--gcds-side-nav-heading-padding); text-decoration: underline transparent; text-decoration-thickness: var(--gcds-nav-link-default-decoration-thickness, 1px); text-underline-offset: .3em; }
+    .app-name:hover:not(:focus-visible) { color: var(--gcds-nav-link-hover-text); text-decoration-color: currentColor; text-decoration-thickness: var(--gcds-nav-link-hover-decoration-thickness); }
     .app-name:focus-visible { background: var(--gcds-link-focus-background); color: var(--gcds-link-focus-text); border-radius: var(--gcds-link-focus-border-radius); box-shadow: var(--gcds-link-focus-box-shadow); outline: var(--gcds-link-focus-outline-width) solid var(--gcds-link-focus-background); outline-offset: var(--gcds-link-focus-outline-offset); }
     .nav-collapsed .app-name { display: none; }
     .settings-signout { margin-top: var(--gcds-spacing-300); padding-top: var(--gcds-spacing-300); border-top: 1px solid #ddd; }

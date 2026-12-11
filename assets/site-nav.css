@@ -2,9 +2,9 @@
 gcds-header { display: block; flex: none; --gcds-header-margin: 0; }
 /* Full-width top nav (GCDS constrains it to a centred container by default) */
 gcds-top-nav { --gcds-top-nav-max-width: none; --gcds-top-nav-width-constrained: calc(100% - 3rem); }
-/* Offset the links' 16px inline padding so their text lines up with the logo and side nav text */
+/* Offset the links' 16px inline padding so their text lines up with the side nav heading text */
 @media screen and (min-width: 48.0625em) {
-  gcds-top-nav { --gcds-top-nav-width-constrained: calc(100% - 1rem); }
+  gcds-top-nav { --gcds-top-nav-width-constrained: calc(100% - 1.5rem); }
 }
 
 /* Keep Sign out on the same row as the top nav */
