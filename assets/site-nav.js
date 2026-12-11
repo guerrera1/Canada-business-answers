@@ -7,8 +7,12 @@
   };
   // GCDS underlines top-nav links by default; show the underline on hover only.
   const topNavLinkSheet = sheet('.gcds-nav-link--topnav:not(:hover) { text-decoration-line: none; }');
-  // Make the brand row (signature + language toggle) full width to match the top nav.
-  const headerSheet = sheet('.brand__container { max-width: none; width: calc(100% - 3rem); }');
+  // Make the brand row full width to match the top nav, with the signature and language toggle on one row.
+  const headerSheet = sheet(`
+    .brand__container { max-width: none; width: calc(100% - 3rem); grid-template-areas: "signature toggle"; grid-template-columns: 1fr auto; align-items: center; }
+    .brand__toggle { justify-self: end; margin: 0; padding: 0; }
+    .gcds-header__brand { padding-block: 1rem; }
+  `);
 
   const adopt = async (el, styles) => {
     await customElements.whenDefined(el.localName);
