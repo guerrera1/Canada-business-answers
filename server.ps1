@@ -128,14 +128,15 @@ try {
       } elseif ($request.HttpMethod -eq 'GET') {
         $path = $request.Url.AbsolutePath
         if ($path -eq '/') { $path = '/index.html' }
-        if ($path -eq '/index.html') {
-          $file = Join-Path $SiteRoot 'index.html'
+        if ($path -eq '/index.html' -or $path -eq '/dashboard.html') {
+          $file = Join-Path $SiteRoot ($path.Substring(1))
           $contentType = 'text/html; charset=utf-8'
-        } elseif ($path -match '^/assets/[a-zA-Z0-9._-]+\.(svg|css|woff2)$') {
+        } elseif ($path -match '^/assets/[a-zA-Z0-9._-]+\.(svg|css|js|woff2)$') {
           $file = Join-Path (Join-Path $SiteRoot 'assets') ($path.Substring(8))
           $contentType = switch ($Matches[1]) {
             'svg' { 'image/svg+xml' }
             'css' { 'text/css; charset=utf-8' }
+            'js' { 'text/javascript; charset=utf-8' }
             'woff2' { 'font/woff2' }
           }
         } else {

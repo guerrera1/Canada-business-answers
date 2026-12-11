@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Canada Business Answers</title>
-  <link id="gcds-styles" rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
-  <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  <link id="gcds-styles" rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.8.0/dist/gcds/gcds.css">
+  <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.8.0/dist/gcds/gcds.esm.js"></script>
+  <link rel="stylesheet" href="assets/site-nav.css">
   <style>
     :root { color: var(--gcds-text-primary); font-family: "Noto Sans", Arial, sans-serif; font-size: 16px; scroll-padding-bottom: var(--composer-height, 0px); }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--gcds-bg-white); font-size: 20px; }
-    header { flex: none; }
     button, input, select { font: inherit; }
     button, a { cursor: pointer; }
     a, .link { color: var(--gcds-link-default); text-decoration: underline; text-decoration-thickness: var(--gcds-link-decoration-thickness); text-underline-offset: var(--gcds-link-underline-offset); transition: color .15s, background-color .15s; }
@@ -18,8 +18,7 @@
     a:visited { color: var(--gcds-link-visited); }
     a:focus-visible, .link:focus-visible, .tab:focus-visible, .toggle:focus-visible { background: var(--gcds-link-focus-background); color: var(--gcds-link-focus-text); border-radius: var(--gcds-link-focus-border-radius); box-shadow: var(--gcds-link-focus-box-shadow); outline: var(--gcds-link-focus-outline-width) solid var(--gcds-link-focus-background); outline-offset: var(--gcds-link-focus-outline-offset); text-decoration: none; }
     input:focus-visible, select:focus-visible { border-color: var(--gcds-input-focus-border); outline: var(--gcds-input-outline-width) solid var(--gcds-input-focus-border); outline-offset: var(--gcds-input-border-width); box-shadow: var(--gcds-input-focus-box-shadow); }
-    .brand { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gcds-spacing-300); border-bottom: 1px solid #ddd; font-size: 16px; }
-    .brand gcds-signature { max-width: 65%; }
+    gcds-header { font-size: 16px; }
     .chip:disabled, .pill:disabled { opacity: var(--gcds-button-shared-disabled-opacity); cursor: not-allowed; }
     .chip:focus-visible, .pill:focus-visible { background: var(--gcds-button-shared-focus-background); color: var(--gcds-button-shared-focus-text); border-color: var(--gcds-button-shared-focus-background); outline: var(--gcds-button-shared-focus-outline-width) solid var(--gcds-button-shared-focus-background); outline-offset: var(--gcds-button-border-width); box-shadow: var(--gcds-button-shared-focus-box-shadow); }
     .chip:active, .pill:active { background: var(--gcds-button-shared-active-background); border-color: var(--gcds-button-shared-active-background); color: var(--gcds-button-shared-active-text); }
@@ -30,7 +29,7 @@
       .pill.active:hover:not(:focus-visible):not(:active) { background: var(--gcds-button-primary-hover-background); color: white; }
     }
     .small { font-size: 16px; }
-    .layout { --sidebar-width: 320px; display: flex; flex: 1 0 auto; min-height: calc(100vh - 64px); }
+    .layout { --sidebar-width: 320px; display: flex; flex: 1 0 auto;     min-height: calc(100vh - var(--header-height, 0px)); }
     .layout.nav-collapsed { --sidebar-width: 77px; }
     .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .mobile-menu { display: none; }
@@ -153,8 +152,8 @@
     .split > section { position: relative; min-width: 0; min-height: 0; overflow-y: auto; }
     /* Desktop: header, main and footer scroll together with the page; the sidebar stays in view. */
     @media (min-width: 768px) {
-      .workspace { flex: 0 0 auto; min-height: calc(100vh - 64px); }
-      .split-workspace { height: calc(100vh - 64px); }
+      .workspace { flex: 0 0 auto; min-height: calc(100vh - var(--header-height, 0px)); }
+      .split-workspace { height: calc(100vh - var(--header-height, 0px)); }
     }
     .split-chat { display: flex; flex-direction: column; border-right: 1px solid #ddd; }
     .split-chat > .chat { width: calc(100% - 48px); margin: calc(32px + var(--gcds-spacing-100)) auto 0; }
@@ -167,7 +166,6 @@
     }
     @media (max-width: 800px) {
       body { font-size: 18px; }
-      .brand { height: 54px; }
       .layout.nav-collapsed { --sidebar-width: 77px; } .center { margin-top: 100px; }
       .split-workspace { height: auto; } .split { grid-template-columns: 1fr; flex: none; } .split > section { overflow-y: visible; } .split-chat { border-right: 0; border-bottom: 1px solid #ddd; }
     }
@@ -182,9 +180,25 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand"><gcds-signature></gcds-signature><gcds-lang-toggle href="https://www.canada.ca/fr.html"></gcds-lang-toggle></div>
-  </header>
+  <gcds-header lang-href="https://www.canada.ca/fr.html" skip-to-href="#app">
+    <div slot="menu" class="menu-row">
+      <gcds-top-nav label="Main menu">
+        <gcds-nav-link href="index.html" current>Canada Business Answers</gcds-nav-link>
+        <gcds-nav-link href="dashboard.html">Dashboard</gcds-nav-link>
+        <gcds-nav-group menu-label="Test environments submenu" open-trigger="Test environments">
+          <gcds-nav-link href="#">Development</gcds-nav-link>
+          <gcds-nav-link href="#">Staging</gcds-nav-link>
+        </gcds-nav-group>
+        <gcds-nav-group menu-label="Tools submenu" open-trigger="Tools">
+          <gcds-nav-link href="#">Tool one</gcds-nav-link>
+          <gcds-nav-link href="#">Tool two</gcds-nav-link>
+        </gcds-nav-group>
+      </gcds-top-nav>
+      <div class="signout" id="header-signout" hidden>
+        <gcds-button type="button" button-role="secondary" id="header-sign-out">Sign out</gcds-button>
+      </div>
+    </div>
+  </gcds-header>
   <p id="gcds-error" class="notice" role="alert" hidden>GC Design System could not load. Check your internet connection and reload the page.</p>
   <noscript><p class="notice">JavaScript is required to use this prototype.</p></noscript>
   <div class="layout">
@@ -278,6 +292,7 @@
       }).join('');
       side.hidden = !state.navOpen;
       profile.hidden = !state.signed;
+      document.querySelector('#header-signout').hidden = !state.signed;
       document.querySelector('.layout').classList.toggle('nav-collapsed', !state.navOpen);
       document.querySelector('#toggle-nav').setAttribute('aria-expanded', String(state.navOpen));
       document.querySelector('#toggle-nav').setAttribute('aria-label', state.navOpen ? 'Collapse navigation' : 'Expand navigation');
@@ -688,7 +703,9 @@
       }
     });
     document.querySelector('#app-name').addEventListener('click', () => { cancelPendingReply(); resetConversation(); state.page = 'home'; state.tab = 'question'; state.feedback = {}; state.activeSidebar = 'nav:home'; render(); });
-    document.querySelector('#sign-out').addEventListener('click', () => { settingsDialog.close(); cancelPendingReply(); resetConversation(); state.signed = false; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; render(); });
+    const signOut = () => { settingsDialog.close(); cancelPendingReply(); resetConversation(); state.signed = false; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; render(); };
+    document.querySelector('#sign-out').addEventListener('click', signOut);
+    document.querySelector('#header-sign-out').addEventListener('click', signOut);
     profile.addEventListener('click', () => {
       for (const [name, value] of Object.entries(preferences)) settingsDialog.querySelector(`gcds-select[name="${name}"]`).value = value;
       settingsDialog.showModal();
@@ -720,12 +737,13 @@
     let gcdsReady = false;
     const checkGcds = () => { document.querySelector('#gcds-error').hidden = gcdsReady && !!document.querySelector('#gcds-styles').sheet; };
     const gcdsTimeout = setTimeout(checkGcds, 10000);
-    Promise.all(['gcds-button', 'gcds-heading', 'gcds-text', 'gcds-input', 'gcds-select', 'gcds-signature', 'gcds-lang-toggle', 'gcds-details', 'gcds-link', 'gcds-checkboxes', 'gcds-side-nav', 'gcds-nav-group', 'gcds-nav-link'].map(name => customElements.whenDefined(name))).then(() => {
+    Promise.all(['gcds-button', 'gcds-heading', 'gcds-text', 'gcds-input', 'gcds-select', 'gcds-header', 'gcds-top-nav', 'gcds-details', 'gcds-link', 'gcds-checkboxes', 'gcds-side-nav', 'gcds-nav-group', 'gcds-nav-link'].map(name => customElements.whenDefined(name))).then(() => {
       gcdsReady = true;
       clearTimeout(gcdsTimeout);
       if (document.readyState === 'complete') checkGcds();
       else window.addEventListener('load', checkGcds, { once: true });
     });
   </script>
+  <script src="assets/site-nav.js"></script>
 </body>
 </html>
