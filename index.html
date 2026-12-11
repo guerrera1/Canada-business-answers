@@ -20,19 +20,17 @@
     input:focus-visible, select:focus-visible { border-color: var(--gcds-input-focus-border); outline: var(--gcds-input-outline-width) solid var(--gcds-input-focus-border); outline-offset: var(--gcds-input-border-width); box-shadow: var(--gcds-input-focus-box-shadow); }
     .brand { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gcds-spacing-300); border-bottom: 1px solid #ddd; font-size: 16px; }
     .brand gcds-signature { max-width: 65%; }
-    .topbar { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: var(--gcds-spacing-100); padding: 0 var(--gcds-spacing-300); border-bottom: 1px solid #ddd; font-size: 16px; font-weight: bold; }
-    .topbar #auth { flex: none; }
     .chip:disabled, .pill:disabled { opacity: var(--gcds-button-shared-disabled-opacity); cursor: not-allowed; }
     .chip:focus-visible, .pill:focus-visible { background: var(--gcds-button-shared-focus-background); color: var(--gcds-button-shared-focus-text); border-color: var(--gcds-button-shared-focus-background); outline: var(--gcds-button-shared-focus-outline-width) solid var(--gcds-button-shared-focus-background); outline-offset: var(--gcds-button-border-width); box-shadow: var(--gcds-button-shared-focus-box-shadow); }
     .chip:active, .pill:active { background: var(--gcds-button-shared-active-background); border-color: var(--gcds-button-shared-active-background); color: var(--gcds-button-shared-active-text); }
     @media (hover: hover) {
       .chip:hover:not(:disabled):not(:focus-visible):not(:active), .pill:hover:not(:disabled):not(:focus-visible):not(:active) { background: var(--gcds-button-secondary-hover-background); }
       a:hover:not(:focus-visible), .link:hover:not(:focus-visible), .tab:hover:not(:focus-visible) { color: var(--gcds-link-hover); text-decoration-thickness: var(--gcds-link-hover-decoration-thickness); }
-      .toggle:hover:not(:focus-visible), .profile:hover:not(:focus-visible) { background: var(--gcds-color-blue-100); }
+      .toggle:hover:not(:focus-visible), .app-name:hover:not(:focus-visible), .profile:hover:not(:focus-visible) { background: var(--gcds-color-blue-100); }
       .pill.active:hover:not(:focus-visible):not(:active) { background: var(--gcds-button-primary-hover-background); color: white; }
     }
     .small { font-size: 16px; }
-    .layout { --sidebar-width: 320px; display: flex; flex: 1 0 auto; min-height: calc(100vh - 112px); }
+    .layout { --sidebar-width: 320px; display: flex; flex: 1 0 auto; min-height: calc(100vh - 64px); }
     .layout.nav-collapsed { --sidebar-width: 77px; }
     .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .mobile-menu { display: none; }
@@ -41,6 +39,13 @@
     .sidebar:has(.profile[hidden]) .sidebar-top { max-height: 100vh; }
     .sidebar > .profile { position: sticky; bottom: 0; background: #f7f8f9; padding-bottom: var(--gcds-spacing-200); }
     .toggle { align-self: flex-start; border: 0; background: none; padding: var(--gcds-spacing-125); text-align: left; }
+    .sidebar-head { display: flex; align-items: center; gap: var(--gcds-spacing-50); }
+    .sidebar-head .toggle { flex: none; align-self: center; margin-inline-start: auto; }
+    .nav-collapsed .sidebar-head .toggle { margin-inline-start: 0; padding-inline: var(--gcds-spacing-100) var(--gcds-spacing-50); }
+    .app-name { min-width: 0; border: 0; background: none; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: var(--gcds-side-nav-heading-color); font: var(--gcds-side-nav-heading-font); padding: var(--gcds-side-nav-heading-padding); padding-inline-start: var(--gcds-spacing-100); }
+    .app-name:focus-visible { background: var(--gcds-link-focus-background); color: var(--gcds-link-focus-text); border-radius: var(--gcds-link-focus-border-radius); box-shadow: var(--gcds-link-focus-box-shadow); outline: var(--gcds-link-focus-outline-width) solid var(--gcds-link-focus-background); outline-offset: var(--gcds-link-focus-outline-offset); }
+    .nav-collapsed .app-name { display: none; }
+    .settings-signout { margin-top: var(--gcds-spacing-300); padding-top: var(--gcds-spacing-300); border-top: 1px solid #ddd; }
     .toggle img { width: 20px; height: 20px; vertical-align: middle; }
     .nav { display: flex; flex-direction: column; margin-top: var(--gcds-spacing-250); gap: var(--gcds-spacing-25); }
     .nav-entry { position: relative; }
@@ -148,8 +153,8 @@
     .split > section { position: relative; min-width: 0; min-height: 0; overflow-y: auto; }
     /* Desktop: header, main and footer scroll together with the page; the sidebar stays in view. */
     @media (min-width: 768px) {
-      .workspace { flex: 0 0 auto; min-height: calc(100vh - 112px); }
-      .split-workspace { height: calc(100vh - 112px); }
+      .workspace { flex: 0 0 auto; min-height: calc(100vh - 64px); }
+      .split-workspace { height: calc(100vh - 64px); }
     }
     .split-chat { display: flex; flex-direction: column; border-right: 1px solid #ddd; }
     .split-chat > .chat { width: calc(100% - 48px); margin: calc(32px + var(--gcds-spacing-100)) auto 0; }
@@ -179,14 +184,16 @@
 <body>
   <header>
     <div class="brand"><gcds-signature></gcds-signature><gcds-lang-toggle href="https://www.canada.ca/fr.html"></gcds-lang-toggle></div>
-    <div class="topbar"><span>Canada Business Answers</span><gcds-button size="small" id="auth">Sign in</gcds-button></div>
   </header>
   <p id="gcds-error" class="notice" role="alert" hidden>GC Design System could not load. Check your internet connection and reload the page.</p>
   <noscript><p class="notice">JavaScript is required to use this prototype.</p></noscript>
   <div class="layout">
     <aside class="sidebar" aria-label="Main navigation">
       <div class="sidebar-top">
-        <button class="toggle" aria-label="Collapse navigation" aria-expanded="true" aria-controls="nav side-content profile" id="toggle-nav"><img alt=""></button>
+        <div class="sidebar-head">
+          <button type="button" class="app-name" id="app-name">Canada Business Answers</button>
+          <button class="toggle" aria-label="Collapse navigation" aria-expanded="true" aria-controls="nav side-content profile" id="toggle-nav"><img alt=""></button>
+        </div>
         <nav class="nav" id="nav" aria-label="Main"></nav>
         <div id="side-content"></div>
       </div>
@@ -218,6 +225,9 @@
       <gcds-button type="button" size="small" id="save-settings">Save preferences</gcds-button>
       <gcds-button type="button" size="small" button-role="secondary" id="cancel-settings">Cancel</gcds-button>
     </div>
+    <div class="settings-signout">
+      <gcds-button type="button" size="small" button-role="secondary" id="sign-out">Sign out</gcds-button>
+    </div>
   </dialog>
   <script>
     const app = document.querySelector('#app');
@@ -227,7 +237,6 @@
     const profile = document.querySelector('#profile');
     const settingsDialog = document.querySelector('#profile-settings');
     const preferences = { language: 'en', notifications: 'off', theme: 'system' };
-    const auth = document.querySelector('#auth');
     const inbox = [
       { id: 'nuans-review', unread: true, from: 'Corporations Canada', date: 'September 15, 2026', reference: 'CX-2026-04811', subject: 'Your Nuans application is under review', preview: 'An officer has been assigned to review your application. You will be notified by email once a decision is made.', body: ['Hello John Dutton,', 'Your Nuans application for Dutton Ranch Inc. has been assigned to an officer and is now under review.', 'Most reviews are completed within 5 business days. If we need more information, the officer will contact you at the email address on file.', 'You will receive an email with the result once a decision has been made. You do not need to take any action at this time.', 'Corporations Canada'], action: ['View application', 'application'] },
       { id: 'funding-match', unread: true, from: 'Canada Business Answers', date: 'September 14, 2026', subject: '2 new funding opportunities match your business', preview: 'Based on your business profile, we found new programs you may be eligible for.', body: ['Hello John Dutton,', 'Based on your business profile and your roadmap “Expanding into Quebec”, we found 2 new funding programs that may be a good fit for Dutton Ranch Inc.', 'Review each program to confirm that you meet the eligibility requirements before applying. Application deadlines may apply.', 'Canada Business Answers'], action: ['View funding opportunities', 'funding'] },
@@ -273,8 +282,6 @@
       document.querySelector('#toggle-nav').setAttribute('aria-expanded', String(state.navOpen));
       document.querySelector('#toggle-nav').setAttribute('aria-label', state.navOpen ? 'Collapse navigation' : 'Expand navigation');
       document.querySelector('#toggle-nav img').src = asset(state.navOpen ? (state.signed ? '58612' : '6b1b3') : (state.signed ? '013d7' : 'cc2d6'));
-      auth.textContent = state.signed ? 'Sign out' : 'Sign in';
-      auth.setAttribute('button-role', state.signed ? 'secondary' : 'primary');
       const conversationLink = (label, action) => {
         const selected = state.activeSidebar === `conversation:${action}`;
         return `<gcds-nav-link href="#${action}" data-action="${action}" ${selected ? 'current' : ''}>${label}</gcds-nav-link>`;
@@ -680,7 +687,8 @@
         form.querySelector('gcds-button[type="submit"]').disabled = !event.detail.trim();
       }
     });
-    auth.addEventListener('click', () => { resetConversation(); state.signed = !state.signed; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; render(); });
+    document.querySelector('#app-name').addEventListener('click', () => { cancelPendingReply(); resetConversation(); state.page = 'home'; state.tab = 'question'; state.feedback = {}; state.activeSidebar = 'nav:home'; render(); });
+    document.querySelector('#sign-out').addEventListener('click', () => { settingsDialog.close(); cancelPendingReply(); resetConversation(); state.signed = false; state.page = 'home'; state.tab = 'question'; state.activeSidebar = 'nav:home'; render(); });
     profile.addEventListener('click', () => {
       for (const [name, value] of Object.entries(preferences)) settingsDialog.querySelector(`gcds-select[name="${name}"]`).value = value;
       settingsDialog.showModal();
